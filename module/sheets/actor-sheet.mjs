@@ -49,26 +49,25 @@ export class TwilightSwordActorSheet extends ActorSheet {
     // Adding a pointer to CONFIG.TWILIGHT_SWORD
     context.config = CONFIG.TWILIGHT_SWORD;
 
-    // Prepare character data and items.
-    if (actorData.type == 'character') {
+    // Prepare champion data and items.
+    if (actorData.type == 'champion') {
       this._prepareItems(context);
       this._prepareCharacterData(context);
     }
 
-    // Prepare NPC data and items.
-    if (actorData.type == 'npc') {
+    // Prepare NPC/monster data and items.
+    if (actorData.type == 'npc' || actorData.type == 'monster') {
       this._prepareItems(context);
     }
 
     // Enrich biography info for display
     // Enrichment turns text like `[[/r 1d20]]` into buttons
-    context.enrichedBiography = await TextEditor.enrichHTML(
+    const TextEditorRef = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
+    context.enrichedBiography = await TextEditorRef.enrichHTML(
       this.actor.system.biography,
       {
         // Whether to show secret blocks in the finished html
         secrets: this.document.isOwner,
-        // Necessary in v11, can be removed in v12
-        async: true,
         // Data to fill in for inline rolls
         rollData: this.actor.getRollData(),
         // Relative UUID resolution
@@ -122,7 +121,7 @@ export class TwilightSwordActorSheet extends ActorSheet {
     for (let i of context.items) {
       i.img = i.img || Item.DEFAULT_ICON;
       // Append to gear.
-      if (i.type === 'item') {
+      if (['weapon', 'armor', 'consumable', 'item'].includes(i.type)) {
         gear.push(i);
       }
       // Append to features.
@@ -206,7 +205,7 @@ export class TwilightSwordActorSheet extends ActorSheet {
     // Get the type of item to create.
     const type = header.dataset.type;
     // Grab any data associated with this control.
-    const data = duplicate(header.dataset);
+    const data = foundry.utils.deepClone(header.dataset);
     // Initialize a default name.
     const name = `New ${type.capitalize()}`;
     // Prepare the item object.

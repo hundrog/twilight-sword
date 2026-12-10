@@ -1,6 +1,6 @@
 import TwilightSwordActorBase from "./base-actor.mjs";
 
-export default class TwilightSwordCharacter extends TwilightSwordActorBase {
+export default class TwilightSwordChampion extends TwilightSwordActorBase {
 
   static defineSchema() {
     const fields = foundry.data.fields;

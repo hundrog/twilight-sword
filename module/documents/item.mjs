@@ -30,7 +30,7 @@ export class TwilightSwordItem extends Item {
   }
 
   /**
-   * Convert the actor document to a plain object.
+   * Convert the item document to a plain object.
    *
    * The built in `toObject()` method will ignore derived data when using Data Models.
    * This additional method will instead use the spread operator to return a simplified
@@ -42,7 +42,7 @@ export class TwilightSwordItem extends Item {
     const result = { ...this };
 
     // Simplify system data.
-    result.system = this.system.toPlainObject();
+    result.system = this.system?.toPlainObject?.() ?? foundry.utils.deepClone(this.system ?? {});
 
     // Add effects.
     result.effects = this.effects?.size > 0 ? this.effects.contents : [];

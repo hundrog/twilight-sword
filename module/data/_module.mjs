@@ -1,6 +1,6 @@
 // Export Actors
 export {default as TwilightSwordActorBase} from "./base-actor.mjs";
-export {default as TwilightSwordCharacter} from "./actor-character.mjs";
+export {default as TwilightSwordChampion} from "./actor-champion.mjs";
 export {default as TwilightSwordNPC} from "./actor-npc.mjs";
 
 // Export Items

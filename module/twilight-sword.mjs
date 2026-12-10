@@ -42,15 +42,17 @@ Hooks.once('init', function () {
   // for the base actor/item classes - they are included
   // with the Character/NPC as part of super.defineSchema()
   CONFIG.Actor.dataModels = {
-    character: models.TwilightSwordCharacter,
-    npc: models.TwilightSwordNPC
-  }
+    champion: models.TwilightSwordChampion,
+    npc: models.TwilightSwordNPC,
+    monster: models.TwilightSwordNPC,
+  };
   CONFIG.Item.documentClass = TwilightSwordItem;
   CONFIG.Item.dataModels = {
-    item: models.TwilightSwordItem,
-    feature: models.TwilightSwordFeature,
-    spell: models.TwilightSwordSpell
-  }
+    weapon: models.TwilightSwordItem,
+    armor: models.TwilightSwordItem,
+    consumable: models.TwilightSwordItem,
+    spell: models.TwilightSwordSpell,
+  };
 
   // Active Effects are never copied to the Actor,
   // but will still apply to the Actor from within the Item

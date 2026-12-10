@@ -52,10 +52,10 @@ export class TwilightSwordActor extends Actor {
    * @returns {object} Plain object either via deepClone or the spread operator.
    */
   toPlainObject() {
-    const result = {...this};
+    const result = { ...this };
 
     // Simplify system data.
-    result.system = this.system.toPlainObject();
+    result.system = this.system?.toPlainObject?.() ?? foundry.utils.deepClone(this.system ?? {});
 
     // Add items.
     result.items = this.items?.size > 0 ? this.items.contents : [];
