@@ -29,13 +29,17 @@
 
   "TYPES": {
     "Actor": {
-      "character": "Character",
+      "champion": "Champion",
+      "monster": "Monster",
       "npc": "NPC"
     },
     "Item": {
       "item": "Item",
       "feature": "Feature",
-      "spell": "Spell"
+      "spell": "Spell",
+      "weapons": "Weapon",
+      "armor": "Armor",
+      "consumable": "Consumable"
     }
   }
 }
