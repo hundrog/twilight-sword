@@ -137,6 +137,6 @@
         "distance": 5,
         "units": "feet"
     },
-  "primaryTokenAttribute": "resources.hearts",
-  "secondaryTokenAttribute": "resources.stamina"
+  "primaryTokenAttribute": "hearts",
+  "secondaryTokenAttribute": "stamina"
 }
