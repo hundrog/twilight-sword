@@ -1,0 +1,142 @@
+{
+  "id": "twilight-sword",
+  "title": "Twilight Sword",
+  "description": "The Unnoficial Twilight Sword system for FoundryVTT!",
+  "authors": [
+    {
+      "name": "Hundrog"
+    }
+  ],
+  "url": "https://github.com/hundrog/twilight-sword",
+  "license": "LICENSE.txt",
+  "readme": "README.md",
+  "bugs": "https://github.com/hundrog/twilight-sword/issues",
+  "changelog": "CHANGELOG.md",
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/twilight-sword/assets/anvil-impact.png",
+      "thumbnail": "systems/twilight-sword/assets/anvil-impact.png"
+    }
+  ],
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": 14,
+    "verified": "14.370"
+  },
+  "esmodules": [
+    "module/twilight-sword.mjs"
+  ],
+  "styles": [
+    "css/twilight-sword.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "kin",
+      "label": "Kin",
+      "system": "twilight-sword",
+      "path": "packs/kin.db",
+      "type": "Item"
+    },
+    {
+      "name": "ways",
+      "label": "Ways",
+      "system": "twilight-sword",
+      "path": "packs/ways.db",
+      "type": "Item"
+    },
+    {
+      "name": "monsters",
+      "label": "Monsters",
+      "system": "twilight-sword",
+      "path": "packs/monsters.db",
+      "type": "Actor",
+      "ownership": {
+        "GAMEMASTER": "OWNER",
+        "ASSISTANT": "OWNER",
+        "TRUSTED": "NONE",
+        "PLAYER": "NONE"
+      }
+    },
+    {
+      "name": "consumables",
+      "label": "Consumables",
+      "system": "twilight-sword",
+      "path": "packs/consumables.db",
+      "type": "Item"
+    },
+    {
+      "name": "spells",
+      "label": "Spells",
+      "system": "twilight-sword",
+      "path": "packs/spells.db",
+      "type": "Item"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": ["biography.background"]
+      },
+      "npc": {
+        "htmlFields": ["notes", "description"]
+      },
+      "monster": {
+        "htmlFields": ["notes", "description"]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": ["description", "gmNotes"]
+      },
+      "armor": {
+        "htmlFields": ["description", "gmNotes"]
+      },
+      "consumable": {
+        "htmlFields": ["description", "gmNotes"]
+      },
+      "spell": {
+        "htmlFields": ["description", "gmNotes"]
+      }
+    }
+  },
+  "packFolders": [
+    {
+      "name": "Twilight Sword Preview",
+      "sorting": "m",
+      "color": "#08718c",
+      "packs": ["monsters"],
+      "folders": [
+        {
+          "name": "Character Options",
+          "sorting": "m",
+          "color": "#000000",
+          "packs": ["kin", "ways", "spells"]
+        },
+        {
+          "name": "Items",
+          "sorting": "m",
+          "color": "#000000",
+          "packs": ["armors", "weapons", "consumables"]
+        }
+      ]
+    }
+  ],
+  "socket": false,
+  "manifest": "https://raw.githubusercontent.com/hundrog/twilight-sword/v14/system.json",
+  "download": "https://github.com/hundrog/twilight-sword/releases/download/1.0.0/system.zip",
+  "background": "systems/twilight-sword/assets/anvil-impact.png",
+  "grid": {
+        "distance": 5,
+        "units": "feet"
+    },
+  "primaryTokenAttribute": "resources.hearts",
+  "secondaryTokenAttribute": "resources.stamina"
+}
