@@ -16,7 +16,7 @@ export default class TwilightSwordChampion extends TwilightSwordActorBase {
     // Iterate over ability names and create a new SchemaField for each.
     schema.abilities = new fields.SchemaField(Object.keys(CONFIG.TWILIGHT_SWORD.abilities).reduce((obj, ability) => {
       obj[ability] = new fields.SchemaField({
-        value: new fields.NumberField({ ...requiredInteger, initial: 10, min: 0 }),
+        value: new fields.NumberField({ ...requiredInteger, initial: 7, min: 5, max: 9 }),
       });
       return obj;
     }, {}));
@@ -27,8 +27,8 @@ export default class TwilightSwordChampion extends TwilightSwordActorBase {
   prepareDerivedData() {
     // Loop through ability scores, and add their modifiers to our sheet output.
     for (const key in this.abilities) {
-      // Calculate the modifier using d20 rules.
-      this.abilities[key].mod = Math.floor((this.abilities[key].value - 10) / 2);
+      // System does not require modifiers, 0 as default for now
+      this.abilities[key].mod = 0;
       // Handle ability label localization.
       this.abilities[key].label = game.i18n.localize(CONFIG.TWILIGHT_SWORD.abilities[key]) ?? key;
     }

@@ -1,12 +1,14 @@
 {
   "TWILIGHT_SWORD": {
     "Ability": {
-      "Str": { "long": "Strength", "abbr": "str" },
-      "Con": { "long": "Constitution", "abbr": "con" },
-      "Dex": { "long": "Dexterity", "abbr": "dex" },
-      "Int": { "long": "Intelligence", "abbr": "int" },
-      "Wis": { "long": "Wisdom", "abbr": "wis" },
-      "Cha": { "long": "Charisma", "abbr": "cha" }
+      "Str": { "long": "Strength", "abbr": "STR" },
+      "Agl": { "long": "Agility", "abbr": "AGL" },
+      "Vit": { "long": "Vitality", "abbr": "VIT" },
+      "Per": { "long": "Perception", "abbr": "PER" },
+      "Wil": { "long": "Will", "abbr": "WIL" },
+      "Kno": { "long": "Knowledge", "abbr": "KNO" },
+      "Cha": { "long": "Charisma", "abbr": "CHA" },
+      "Ste": { "long": "Stealth", "abbr": "STE" }
     },
     "SheetLabels": {
       "Actor": "TwilightSword Actor Sheet",
@@ -26,7 +28,7 @@
       "Inactive": "Inactive Effects"
     }
   },
-
+  
   "TYPES": {
     "Actor": {
       "champion": "Champion",
