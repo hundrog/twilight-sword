@@ -95,9 +95,9 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
   _getTabsContext() {
     const active = this.tabGroups.primary ?? 'attributes';
     const tabs = {
-      attributes: { id: 'attributes', group: 'primary', label: 'Atributos y Estado' },
-      inventory: { id: 'inventory', group: 'primary', label: 'Equipo e Inventario' },
-      features: { id: 'features', group: 'primary', label: 'Dotes y Hechizos' },
+      attributes: { id: 'attributes', group: 'primary', label: game.i18n.localize('TWILIGHT_SWORD.Tabs.Attributes') },
+      inventory: { id: 'inventory', group: 'primary', label: game.i18n.localize('TWILIGHT_SWORD.Tabs.Inventory') },
+      features: { id: 'features', group: 'primary', label: game.i18n.localize('TWILIGHT_SWORD.Tabs.Features') },
     };
     for (const [id, tab] of Object.entries(tabs)) {
       tab.cssClass = id === active ? 'active' : '';

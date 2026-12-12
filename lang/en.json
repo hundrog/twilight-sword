@@ -11,8 +11,85 @@
       "Ste": { "long": "Stealth", "abbr": "STE" }
     },
     "SheetLabels": {
-      "Actor": "TwilightSword Actor Sheet",
-      "Item": "TwilightSword Item Sheet"
+      "Actor": "Twilight Sword Actor Sheet",
+      "Item": "Twilight Sword Item Sheet"
+    },
+    "Tabs": {
+      "Attributes": "Abilities & Status",
+      "Inventory": "Equipment & Inventory",
+      "Features": "Feats & Spells",
+      "Description": "Description",
+      "Items": "Items",
+      "Effects": "Effects"
+    },
+    "Label": {
+      "Hearts": "Hearts",
+      "Stamina": "Stamina",
+      "Hope": "Hope",
+      "Armor": "Armor",
+      "Level": "Level",
+      "Zin": "Zin",
+      "Gems": "Gems",
+      "Green": "Green",
+      "Blue": "Blue",
+      "Red": "Red",
+      "Current": "Current",
+      "Max": "Max",
+      "Attributes": "Abilities",
+      "Conditions": "Conditions",
+      "ActiveGear": "Active Gear",
+      "WeaponsArmor": "Weapons & Armor",
+      "Inventory": "Backpack / Inventory",
+      "Ingredients": "Ingredients & Components",
+      "Features": "Feats",
+      "Spells": "Spells",
+      "Description": "Description",
+      "Items": "Items",
+      "Effects": "Effects",
+      "Name": "Name",
+      "Type": "Type",
+      "Detail": "Detail",
+      "Controls": "Controls",
+      "Quantity": "Qty.",
+      "SlotsMax": "Max slots",
+      "Lineage": "Way - Lineage",
+      "CRXP": "CR / XP"
+    },
+    "Hint": {
+      "RollAttribute": "Click the die to roll",
+      "ToggleConditions": "Toggle active conditions",
+      "IngredientsManaged": "Ingredients are managed as items (consumable type). Use the button to add them and review them in the backpack list.",
+      "ManageEffects": "Active effects can be managed from the item or actor as needed."
+    },
+    "Action": {
+      "AddWeapon": "Weapon",
+      "AddArmor": "Armor",
+      "AddItem": "Item",
+      "AddIngredient": "Ingredient",
+      "AddFeature": "Feat",
+      "AddSpell": "Spell",
+      "Edit": "Edit",
+      "Delete": "Delete"
+    },
+    "Condition": {
+      "Poison": "Poison",
+      "Stun": "Stun",
+      "Confusion": "Confusion",
+      "Wound": "Wound",
+      "Fear": "Fear",
+      "Freeze": "Freeze",
+      "Blind": "Blind",
+      "Silence": "Silence",
+      "Burn": "Burn",
+      "Ko": "K.O."
+    },
+    "Empty": {
+      "Gear": "No gear yet.",
+      "WeaponsArmor": "No weapons or armor.",
+      "Inventory": "Backpack is empty.",
+      "Features": "No feats yet.",
+      "Spells": "No spells yet.",
+      "Items": "No items."
     },
     "Item": {
       "Spell": {
@@ -28,7 +105,7 @@
       "Inactive": "Inactive Effects"
     }
   },
-  
+
   "TYPES": {
     "Actor": {
       "champion": "Champion",
@@ -36,12 +113,11 @@
       "npc": "NPC"
     },
     "Item": {
-      "item": "Item",
-      "feature": "Feature",
-      "spell": "Spell",
-      "weapons": "Weapon",
+      "weapon": "Weapon",
       "armor": "Armor",
-      "consumable": "Consumable"
+      "consumable": "Consumable",
+      "feature": "Feature",
+      "spell": "Spell"
     }
   }
 }
