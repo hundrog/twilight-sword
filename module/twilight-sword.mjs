@@ -1,6 +1,7 @@
 // Import document classes.
 import { TwilightSwordActor } from './documents/actor.mjs';
 import { TwilightSwordItem } from './documents/item.mjs';
+import { TwilightSwordCombat } from './documents/combat.mjs';
 // Import sheet classes.
 import { TwilightSwordActorSheet } from './sheets/actor-sheet.mjs';
 import { TwilightSwordItemSheet } from './sheets/item-sheet.mjs';
@@ -31,11 +32,12 @@ Hooks.once('init', function () {
    * @type {String}
    */
   CONFIG.Combat.initiative = {
-    formula: '1d20 + @abilities.agl.mod',
+    formula: '1d12',
     decimals: 2,
   };
 
   // Define custom Document and DataModel classes
+  CONFIG.Combat.documentClass = TwilightSwordCombat;
   CONFIG.Actor.documentClass = TwilightSwordActor;
 
   // Note that you don't need to declare a DataModel

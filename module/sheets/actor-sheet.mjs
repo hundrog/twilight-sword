@@ -218,10 +218,31 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
     event.preventDefault();
     const dataset = target.dataset;
 
-    // Handle item rolls.
-    if (dataset.rollType === 'item') {
-      const doc = this._getEmbeddedDocument(target);
-      if (doc) return doc.roll();
+    // Roll Under d12 por atributo
+    if (dataset.rollType === 'ability') {
+      const key = dataset.ability;
+      const score = Number(this.document.system.abilities?.[key]?.value ?? 0);
+      const label = dataset.label ?? key;
+
+      const roll = await new Roll('1d12').evaluate();
+      const die = roll.total;
+
+      let outcomeKey;
+      if (die === 1) outcomeKey = 'TWILIGHT_SWORD.Roll.CriticalSuccess';
+      else if (die === 12) outcomeKey = 'TWILIGHT_SWORD.Roll.CriticalFailure';
+      else if (die <= score) outcomeKey = 'TWILIGHT_SWORD.Roll.Success';
+      else outcomeKey = 'TWILIGHT_SWORD.Roll.Failure';
+
+      const outcome = game.i18n.localize(outcomeKey);
+      const content = `<p><strong>${label}</strong> (${game.i18n.localize('TWILIGHT_SWORD.Roll.Target')}: ${score})</p>
+                      <p>${game.i18n.localize('TWILIGHT_SWORD.Roll.Result')}: ${die} — <strong>${outcome}</strong></p>`;
+
+      return roll.toMessage({
+        speaker: ChatMessage.getSpeaker({ actor: this.document }),
+        flavor: label,
+        content,
+        rollMode: game.settings.get('core', 'rollMode'),
+      });
     }
 
     // Handle rolls that supply the formula directly.

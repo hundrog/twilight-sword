@@ -110,8 +110,13 @@
                   <span class="ts-attribute-name">{{localize (lookup @root.config.abilities key)}}</span>
                   <input class="ts-attribute-value" type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
                 </div>
-                <button type="button" class="ts-icon-btn rollable" data-action="roll" data-roll="d20+@abilities.{{key}}.mod" data-label="{{localize (lookup @root.config.abilities key)}}" title="Roll {{localize (lookup @root.config.abilities key)}}">
-                  <i class="fas fa-dice-d20"></i>
+                <button type="button" class="ts-icon-btn rollable"
+                  data-action="roll"
+                  data-roll-type="ability"
+                  data-ability="{{key}}"
+                  data-label="{{localize (lookup @root.config.abilities key)}}"
+                  title="Roll {{localize (lookup @root.config.abilities key)}}">
+                  <i class="fas fa-dice-d12"></i>
                 </button>
               </div>
               {{/each}}

@@ -103,9 +103,18 @@
       "Temporary": "Temporary Effects",
       "Passive": "Passive Effects",
       "Inactive": "Inactive Effects"
+    },
+    
+    "Roll": {
+      "Target": "Target",
+      "Result": "Roll",
+      "Success": "Success",
+      "Failure": "Failure",
+      "CriticalSuccess": "Critical success",
+      "CriticalFailure": "Critical failure"
     }
   },
-
+  
   "TYPES": {
     "Actor": {
       "champion": "Champion",
