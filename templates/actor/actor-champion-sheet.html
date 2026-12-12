@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiora — Clásica Foundry VTT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'vtt-backdrop': '#1A1D21',
+        'vtt-chrome': '#252930',
+        'vtt-chrome-text': '#E7E2D7',
+        'zin-green': '#1E7D45',
+        'zin-blue': '#1D6FA5',
+        'zin-red': '#B8332A',
+        'light-primary': '#005055',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#116A6F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#78591C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#422C00',
+        'light-tertiary': '#6E3A18',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE5',
+        'light-on-tertiary-container': '#512303',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF9EE',
+        'light-on-background': '#1D1C15',
+        'light-surface': '#FEF9EE',
+        'light-surface-dim': '#DEDACF',
+        'light-surface-bright': '#FEF9EE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3E8',
+        'light-surface-container': '#F2EDE2',
+        'light-surface-container-high': '#EDE8DD',
+        'light-surface-container-highest': '#E7E2D7',
+        'light-on-surface': '#1D1C15',
+        'light-surface-variant': '#DAE4E5',
+        'light-on-surface-variant': '#3F4949',
+        'light-outline': '#6F797A',
+        'light-outline-variant': '#CAC6BC',
+        'dark-primary': '#88D3D8',
+        'dark-on-primary': '#00373A',
+        'dark-primary-container': '#116A6F',
+        'dark-on-primary-container': '#9CE7EC',
+        'dark-secondary': '#EAC079',
+        'dark-on-secondary': '#422C00',
+        'dark-secondary-container': '#5E4204',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#FFB68D',
+        'dark-on-tertiary': '#512303',
+        'dark-tertiary-container': '#8B512D',
+        'dark-on-tertiary-container': '#FFDBC9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130D',
+        'dark-on-background': '#E7E2D7',
+        'dark-surface': '#15130D',
+        'dark-surface-dim': '#15130D',
+        'dark-surface-bright': '#3B3932',
+        'dark-surface-container-lowest': '#0F0E08',
+        'dark-surface-container-low': '#1D1C15',
+        'dark-surface-container': '#212019',
+        'dark-surface-container-high': '#2B2A23',
+        'dark-surface-container-highest': '#36352D',
+        'dark-on-surface': '#E7E2D7',
+        'dark-surface-variant': '#3F4949',
+        'dark-on-surface-variant': '#BEC8C9',
+        'dark-outline': '#889393',
+        'dark-outline-variant': '#3F4949',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'tab-switch': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'tab-switch': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-vtt-backdrop text-light-on-surface font-body min-h-[1024px] p-gutter-xl flex items-start justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Foundry VTT Actor Sheet Window -->
+  <div class="w-full max-w-6xl rounded-md overflow-hidden border border-light-outline shadow-2xl bg-light-surface flex flex-col">
+
+    <!-- Foundry Window Title Bar -->
+    <header class="bg-vtt-chrome text-vtt-chrome-text px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md border-b border-light-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">badge</span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm">Actor: FIORA — Way of Light · Huma</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="inline-flex items-center gap-gutter-xs text-vtt-chrome-text hover:text-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">token</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Token</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs text-vtt-chrome-text hover:text-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Hoja</span>
+        </button>
+        <button type="button" aria-label="Cerrar ventana" class="inline-flex items-center justify-center w-6 h-6 rounded-sm hover:bg-light-error text-vtt-chrome-text hover:text-light-on-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sheet Body: Left Sidebar + Right Tabbed Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Persistent Left Sidebar -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Portrait -->
+        <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY3U0Aoq_P4nw_8Wr8pM72OlAwGj_Mpc8z6aCVCnNy6lv0IaqNOvDc963dQzhLO4TUs1pBbw056q5cgO-LmztXKOvcoogw3x3349_EV9GTIknVo7EewJ4NQjsRaKTx5O0ZBUVe9LaT3D8_-nE1SmeO-_0mJZKSjHZKuBar8uDVAM5EJFg9Artqif9vAss4KIgRYt-RwFxl6dECMoHbKZVBGQ0GNDnbKsbCQ1VxkYEv0WXoZ2CizLMI" alt="Retrato de Fiora" class="w-full aspect-[3/4] object-cover object-top">
+          <div class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-lowest">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">FIORA</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Way of Light · Huma · Hope</p>
+          </div>
+        </div>
+
+        <!-- Vitals Box (Clean Rectangular Cards) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- HP -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Puntos de Golpe</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error tabular-nums" id="hp-value">18 / 18</span>
+            </div>
+            <div class="w-full h-2.5 rounded-sm bg-light-surface-container-highest overflow-hidden">
+              <div class="h-full bg-light-error w-full rounded-sm"></div>
+            </div>
+          </div>
+
+          <!-- Hope / Resource & Armor Row -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hope / Recurso</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">3</span>
+            </div>
+            <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Armadura</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zin Currencies -->
+        <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Zin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gemas</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs text-center">
+            <div class="rounded-sm bg-light-surface-container-low p-gutter-xs border border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-zin-green">Green</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">8</span>
+            </div>
+            <div class="rounded-sm bg-light-surface-container-low p-gutter-xs border border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-zin-blue">Blue</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1</span>
+            </div>
+            <div class="rounded-sm bg-light-surface-container-low p-gutter-xs border border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="block font-body text-body-sm text-zin-red">Red</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rest Actions -->
+        <div class="grid grid-cols-2 gap-gutter-sm mt-auto">
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Descanso Corto</span>
+          </button>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-sm py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Descanso Largo</span>
+          </button>
+        </div>
+
+      </aside>
+
+      <!-- Main Tabbed Content Area -->
+      <main class="lg:col-span-8 xl:col-span-9 p-gutter-xl flex flex-col gap-gutter-lg bg-light-surface">
+
+        <!-- Horizontal Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col">
+          <div role="tablist" aria-label="Secciones de la hoja" class="flex flex-wrap items-center gap-gutter-xs border-b border-light-outline-variant">
+            <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" tabindex="0" class="vtt-tab px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-primary bg-light-surface-container-lowest rounded-t-sm transition-colors duration-tab-switch">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Atributos y Estado</span>
+            </button>
+            <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1" class="vtt-tab px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low rounded-t-sm transition-colors duration-tab-switch">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Equipo e Inventario</span>
+            </button>
+            <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1" class="vtt-tab px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low rounded-t-sm transition-colors duration-tab-switch">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Dotes y Hechizos</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: Atributos y Estado -->
+          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" class="vtt-panel pt-gutter-lg flex flex-col gap-gutter-xl">
+
+            <!-- 8 Attributes Grid -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Atributos</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Haz clic en el dado para tirar al chat</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                <!-- Strength -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Strength</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">8</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Strength" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Agility -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Agility</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">7</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Agility" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Vitality -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Vitality</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">8</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Vitality" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Perception -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Perception</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">5</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Perception" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Will -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Will</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">8</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Will" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Knowledge -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Knowledge</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">6</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Knowledge" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Charisma -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Charisma</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">8</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Charisma" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+                <!-- Stealth -->
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span data-design-text-token="title-sm" class="block font-title text-title-sm text-light-on-surface">Stealth</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">6</span>
+                  </div>
+                  <button type="button" aria-label="Tirar Stealth" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary inline-flex items-center justify-center transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 10 Conditions Grid -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Estados Alterados</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Activa o desactiva condiciones</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-zin-green" aria-hidden="true">science</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Poison</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-secondary" aria-hidden="true">bolt</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Stun</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">cyclone</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Confusion</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-error" aria-hidden="true">healing</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Wound</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-tertiary" aria-hidden="true">warning</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Fear</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-zin-blue" aria-hidden="true">ac_unit</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Freeze</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">visibility_off</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Blind</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-on-surface-variant" aria-hidden="true">voice_over_off</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Silence</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-zin-red" aria-hidden="true">local_fire_department</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">Burn</span>
+                </button>
+                <button type="button" class="condition-btn rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-sm text-light-error" aria-hidden="true">skull</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm font-bold">K.O.</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Quick Equipped Summary -->
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Equipo Activo</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Old Longsword</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tipo M · Alcance Close · Versatile</p>
+                  </div>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">swords</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">1D8</span>
+                  </button>
+                </div>
+                <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Padded Armor</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Light Armor · Equipada</p>
+                  </div>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary bg-light-secondary-container px-gutter-md py-gutter-xs rounded tabular-nums">Def 1</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- PANEL 2: Equipo e Inventario -->
+          <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden class="vtt-panel pt-gutter-lg flex flex-col gap-gutter-xl">
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Armas y Armadura</h2>
+              </div>
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-high border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Objeto</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Tipo</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Alcance</span></th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Efecto / Daño</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Old Longsword</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">M</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Close</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">1D8 · Versatile</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Padded Armor</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Light Armor</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">—</span></td>
+                      <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Defensa 1</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Mochila (0 / 16 Ranuras)</h2>
+              </div>
+              <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ranuras disponibles para objetos de aventura e ingredientes:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ranura 1 — Vacía</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-outline">0/3</span>
+                  </div>
+                  <div class="rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ranura 2 — Vacía</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-outline">0/3</span>
+                  </div>
+                </div>
+                <div class="pt-gutter-sm border-t border-light-outline-variant">
+                  <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-primary mb-gutter-xs">Ingredients &amp; Components</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sin ingredientes registrados todavía.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- PANEL 3: Dotes y Hechizos -->
+          <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden class="vtt-panel pt-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Versatility</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Dote · Uso por Descanso</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Puedes repetir una única tirada de Atributo fallida. Recuperas este uso tras un Descanso Corto o Largo.</p>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Light Guardian</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Dote · Pasiva</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Aprendes 2 bendiciones. Puedes lanzarlas llevando armadura ligera o media, y/o un escudo.</p>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Heal (Blessing)</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Roll: CHA · Range: Close · Instant</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Tú o un aliado cercano recuperan 2D8 PG. Si fallas la tirada, restaura la mitad (redondeado hacia abajo).</p>
+                <footer class="mt-auto flex justify-end">
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lanzar 2D8</span>
+                  </button>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <header>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Light Spear (Blessing)</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">Roll: CHA · Range: Far · Instant</p>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">Lanza una jabalina de luz que inflige 1D12 de daño de Luz, ignorando Armadura. Los aliados ganan +1 al ataque contra el objetivo durante 1 ronda.</p>
+                <footer class="mt-auto flex justify-end">
+                  <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-sm" aria-hidden="true">casino</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Lanzar 1D12</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.vtt-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('aria-controls');
+        document.querySelectorAll('.vtt-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('border-light-primary', 'text-light-primary', 'bg-light-surface-container-lowest');
+          t.classList.add('border-transparent', 'text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.add('border-light-primary', 'text-light-primary', 'bg-light-surface-container-lowest');
+        tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+
+        document.querySelectorAll('.vtt-panel').forEach(p => p.setAttribute('hidden', ''));
+        document.getElementById(targetId).removeAttribute('hidden');
+      });
+    });
+
+    document.querySelectorAll('.condition-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!active));
+        btn.classList.toggle('bg-light-primary-container', !active);
+        btn.classList.toggle('text-light-on-primary-container', !active);
+        btn.classList.toggle('bg-light-surface-container-lowest', active);
+        btn.classList.toggle('text-light-on-surface', active);
+      });
+    });
+  </script>
+
+
+</body></html>

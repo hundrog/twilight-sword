@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build / temp
+temp/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Foundry local config / logs
+foundryconfig.json
+*.log
+
+# Env
+.env
+.env.*

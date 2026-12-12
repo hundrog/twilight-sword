@@ -52,6 +52,7 @@ Hooks.once('init', function () {
     armor: models.TwilightSwordItem,
     consumable: models.TwilightSwordItem,
     spell: models.TwilightSwordSpell,
+    feature: models.TwilightSwordFeature,
   };
 
   // Active Effects are never copied to the Actor,
@@ -59,14 +60,20 @@ Hooks.once('init', function () {
   // if the transfer property on the Active Effect is true.
   CONFIG.ActiveEffect.legacyTransferral = false;
 
-  // Register sheet application classes
-  Actors.unregisterSheet('core', ActorSheet);
-  Actors.registerSheet('twilight-sword', TwilightSwordActorSheet, {
+  // Register sheet application classes (V2)
+  const DocumentSheetConfig = foundry.applications.apps.DocumentSheetConfig ?? foundry.applications.config.DocumentSheetConfig;
+  const unregister = (doc, sheet) => {
+    try { DocumentSheetConfig.unregisterSheet(doc, 'core', sheet); } catch (e) { /* ignore */ }
+  };
+  const ActorSheetV1 = foundry.appv1?.sheets?.ActorSheet ?? globalThis.ActorSheet;
+  const ItemSheetV1 = foundry.appv1?.sheets?.ItemSheet ?? globalThis.ItemSheet;
+  unregister(Actor, ActorSheetV1);
+  DocumentSheetConfig.registerSheet(Actor, 'twilight-sword', TwilightSwordActorSheet, {
     makeDefault: true,
     label: 'TWILIGHT_SWORD.SheetLabels.Actor',
   });
-  Items.unregisterSheet('core', ItemSheet);
-  Items.registerSheet('twilight-sword', TwilightSwordItemSheet, {
+  unregister(Item, ItemSheetV1);
+  DocumentSheetConfig.registerSheet(Item, 'twilight-sword', TwilightSwordItemSheet, {
     makeDefault: true,
     label: 'TWILIGHT_SWORD.SheetLabels.Item',
   });

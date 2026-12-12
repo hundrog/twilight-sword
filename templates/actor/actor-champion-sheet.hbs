@@ -1,108 +1,354 @@
-<form class="{{cssClass}} {{actor.type}} flexcol" autocomplete="off">
+<div class="ts-champion-sheet">
+  <div class="ts-layout">
 
-  {{!-- Sheet Header --}}
-  <header class="sheet-header">
-    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="100" width="100"/>
-    <div class="header-fields">
-      <h1 class="charname"><input name="name" type="text" value="{{actor.name}}" placeholder="Name"/></h1>
-      {{!-- The grid classes are defined in scss/global/_grid.scss. To use,
-      use both the "grid" and "grid-Ncol" class where "N" can be any number
-      from 1 to 12 and will create that number of columns.  --}}
-      <div class="resources grid grid-3col">
+    {{!-- ==================== SIDEBAR ==================== --}}
+    <aside class="ts-sidebar">
 
-        {{!-- "flex-group-center" is also defined in the _grid.scss file
-        and it will add a small amount of padding, a border, and will
-        center all of its child elements content and text. --}}
-        <div class="resource flex-group-center">
-          <label for="system.hearts.value" class="resource-label">HEARTS</label>
-          <div class="resource-content flexrow flex-center flex-between">
-          <input type="text" name="system.hearts.value" value="{{system.hearts.value}}" data-dtype="Number"/>
-          <span> / </span>
-          <input type="text" name="system.hearts.max" value="{{system.hearts.max}}" data-dtype="Number"/>
-          </div>
+      <div class="ts-portrait-panel">
+        <img class="ts-portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}" alt="{{actor.name}}" />
+        <div class="ts-nameplate">
+          <input class="ts-charname" name="name" type="text" value="{{actor.name}}" placeholder="NAME" />
+          <input class="ts-lineage" name="system.details.lineage" type="text" value="{{system.details.lineage}}" placeholder="WAY - LINEAGE" />
         </div>
-
-        <div class="resource flex-group-center">
-          <label for="system.stamina.value" class="resource-label">STAMINA</label>
-          <div class="resource-content flexrow flex-center flex-between">
-          <input type="text" name="system.stamina.value" value="{{system.stamina.value}}" data-dtype="Number"/>
-          <span> / </span>
-          <input type="text" name="system.stamina.max" value="{{system.stamina.max}}" data-dtype="Number"/>
-          </div>
-        </div>
-
-        <div class="resource flex-group-center">
-          <label for="system.attributes.level.value" class="resource-label">Level</label>
-          <div class="resource-content flexrow flex-center flex-between">
-          <input type="text" name="system.attributes.level.value" value="{{system.attributes.level.value}}" data-dtype="Number"/>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </header>
 
-  {{!-- Sheet Tab Navigation --}}
-  <nav class="sheet-tabs tabs" data-group="primary">
-    {{!-- Default tab is specified in actor-sheet.mjs --}}
-    <a class="item" data-tab="features">Features</a>
-    <a class="item" data-tab="description">Description</a>
-    <a class="item" data-tab="items">Items</a>
-    <a class="item" data-tab="spells">Spells</a>
-    <a class="item" data-tab="effects">Effects</a>
-  </nav>
-
-  {{!-- Sheet Body --}}
-  <section class="sheet-body">
-
-    {{!-- Owned Features Tab --}}
-    <div class="tab features" data-group="primary" data-tab="features">
-      <section class="grid grid-3col">
-        <aside class="sidebar">
-
-          {{!-- The grid classes are defined in scss/global/_grid.scss. To use,
-          use both the "grid" and "grid-Ncol" class where "N" can be any number
-          from 1 to 12 and will create that number of columns.  --}}
-          <div class="abilities flexcol">
-            {{#each system.abilities as |ability key|}}
-            <div class="ability flexrow flex-group-center">
-              <label for="system.abilities.{{key}}.value" class="resource-label rollable flexlarge align-left" data-roll="d20+@abilities.{{key}}.mod" data-label="{{localize (lookup @root.config.abilities key)}}">{{localize (lookup @root.config.abilities key)}}</label>
-              <input type="text" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number"/>
-              <span class="ability-mod rollable" data-roll="d20+@abilities.{{key}}.mod" data-label="{{localize (lookup @root.config.abilities key)}}">{{numberFormat ability.mod decimals=0 sign=true}}</span>
-            </div>
-            {{/each}}
+      <div class="ts-vitals">
+        <div class="ts-vital-card ts-vital-hearts">
+          <div class="ts-vital-header">
+            <span class="ts-label">Hearts</span>
+            <span class="ts-vital-value">{{system.hearts.value}} / {{system.hearts.max}}</span>
           </div>
-        </aside>
+          <div class="ts-vital-inputs">
+            <label>Current
+              <input type="number" name="system.hearts.value" value="{{system.hearts.value}}" data-dtype="Number" min="0" />
+            </label>
+            <label>Max
+              <input type="number" name="system.hearts.max" value="{{system.hearts.max}}" data-dtype="Number" min="0" />
+            </label>
+          </div>
+        </div>
 
-        {{!-- For the main features list, span the right two columns --}}
-        <section class="main grid-span-2">
-          {{!-- This is a Handlebars partial. They're stored in the `/parts` folder next to this sheet, and defined in module/helpers/templates.mjs --}}
-          {{> "systems/twilight-sword/templates/actor/parts/actor-features.hbs"}}
-        </section>
+        <div class="ts-vital-row">
+          <div class="ts-vital-card">
+            <span class="ts-label">Stamina</span>
+            <div class="ts-vital-inputs ts-vital-inputs-compact">
+              <input type="number" name="system.stamina.value" value="{{system.stamina.value}}" data-dtype="Number" min="0" title="Current" />
+              <span class="ts-sep">/</span>
+              <input type="number" name="system.stamina.max" value="{{system.stamina.max}}" data-dtype="Number" min="0" title="Max" />
+            </div>
+          </div>
+          <div class="ts-vital-card">
+            <span class="ts-label">Hope</span>
+            <div class="ts-vital-inputs ts-vital-inputs-compact">
+              <input type="number" name="system.hope.value" value="{{system.hope.value}}" data-dtype="Number" min="0" title="Current" />
+            </div>
+          </div>
+        </div>
+
+        <div class="ts-vital-row">
+          <div class="ts-vital-card">
+            <span class="ts-label">Armor</span>
+            <div class="ts-vital-inputs ts-vital-inputs-compact">
+              <input type="number" name="system.attributes.ac.value" value="{{system.attributes.ac.value}}" data-dtype="Number" min="0" title="Armor" />
+            </div>
+          </div>
+          <div class="ts-vital-card">
+            <span class="ts-label">Level</span>
+            <div class="ts-vital-inputs ts-vital-inputs-compact">
+              <input type="number" name="system.attributes.level.value" value="{{system.attributes.level.value}}" data-dtype="Number" min="1" title="Level" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ts-panel">
+        <div class="ts-panel-header">
+          <span class="ts-panel-title">Zin</span>
+          <span class="ts-panel-sub">Gems</span>
+        </div>
+        <div class="ts-zin-grid">
+          <label class="ts-zin-field">
+            <span class="ts-zin-label ts-zin-green">Green</span>
+            <input type="number" name="system.currency.green" value="{{system.currency.green}}" data-dtype="Number" min="0" />
+          </label>
+          <label class="ts-zin-field">
+            <span class="ts-zin-label ts-zin-blue">Blue</span>
+            <input type="number" name="system.currency.blue" value="{{system.currency.blue}}" data-dtype="Number" min="0" />
+          </label>
+          <label class="ts-zin-field">
+            <span class="ts-zin-label ts-zin-red">Red</span>
+            <input type="number" name="system.currency.red" value="{{system.currency.red}}" data-dtype="Number" min="0" />
+          </label>
+        </div>
+      </div>
+
+    </aside>
+
+    {{!-- ==================== MAIN ==================== --}}
+    <main class="ts-main">
+
+      <nav class="ts-tabs tabs" data-group="primary">
+        <a class="ts-tab {{tabs.attributes.cssClass}}" data-action="tab" data-group="primary" data-tab="attributes">Atributos y Estado</a>
+        <a class="ts-tab {{tabs.inventory.cssClass}}" data-action="tab" data-group="primary" data-tab="inventory">Equipo e Inventario</a>
+        <a class="ts-tab {{tabs.features.cssClass}}" data-action="tab" data-group="primary" data-tab="features">Dotes y Hechizos</a>
+      </nav>
+
+      <section class="ts-body">
+
+        {{!-- ========== TAB: ATTRIBUTES & STATUS ========== --}}
+        <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Atributos</h2>
+              <span class="ts-section-hint">Haz clic en el dado para tirar</span>
+            </div>
+            <div class="ts-attributes-grid">
+              {{#each system.abilities as |ability key|}}
+              <div class="ts-attribute-card">
+                <div class="ts-attribute-info">
+                  <span class="ts-attribute-name">{{localize (lookup @root.config.abilities key)}}</span>
+                  <input class="ts-attribute-value" type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+                </div>
+                <button type="button" class="ts-icon-btn rollable" data-action="roll" data-roll="d20+@abilities.{{key}}.mod" data-label="{{localize (lookup @root.config.abilities key)}}" title="Roll {{localize (lookup @root.config.abilities key)}}">
+                  <i class="fas fa-dice-d20"></i>
+                </button>
+              </div>
+              {{/each}}
+            </div>
+          </section>
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Estados Alterados</h2>
+              <span class="ts-section-hint">Marca las condiciones activas</span>
+            </div>
+            <div class="ts-conditions-grid">
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.poison" {{checked system.conditions.poison}} /><span class="ts-condition-indicator ts-cond-poison"><i class="fas fa-flask"></i></span><span class="ts-condition-name">Poison</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.stun" {{checked system.conditions.stun}} /><span class="ts-condition-indicator ts-cond-stun"><i class="fas fa-bolt"></i></span><span class="ts-condition-name">Stun</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.confusion" {{checked system.conditions.confusion}} /><span class="ts-condition-indicator ts-cond-confusion"><i class="fas fa-sync"></i></span><span class="ts-condition-name">Confusion</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.wound" {{checked system.conditions.wound}} /><span class="ts-condition-indicator ts-cond-wound"><i class="fas fa-tint"></i></span><span class="ts-condition-name">Wound</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.fear" {{checked system.conditions.fear}} /><span class="ts-condition-indicator ts-cond-fear"><i class="fas fa-ghost"></i></span><span class="ts-condition-name">Fear</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.freeze" {{checked system.conditions.freeze}} /><span class="ts-condition-indicator ts-cond-freeze"><i class="fas fa-snowflake"></i></span><span class="ts-condition-name">Freeze</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.blind" {{checked system.conditions.blind}} /><span class="ts-condition-indicator ts-cond-blind"><i class="fas fa-eye-slash"></i></span><span class="ts-condition-name">Blind</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.silence" {{checked system.conditions.silence}} /><span class="ts-condition-indicator ts-cond-silence"><i class="fas fa-comment-slash"></i></span><span class="ts-condition-name">Silence</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.burn" {{checked system.conditions.burn}} /><span class="ts-condition-indicator ts-cond-burn"><i class="fas fa-fire"></i></span><span class="ts-condition-name">Burn</span></label>
+              <label class="ts-condition"><input type="checkbox" name="system.conditions.ko" {{checked system.conditions.ko}} /><span class="ts-condition-indicator ts-cond-ko"><i class="fas fa-skull"></i></span><span class="ts-condition-name">K.O.</span></label>
+            </div>
+          </section>
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Equipo Activo</h2>
+            </div>
+            <div class="ts-equipped-grid">
+              {{#if gear.length}}
+                {{#each gear as |item|}}
+                <div class="ts-gear-card item" data-item-id="{{item._id}}">
+                  <div class="ts-gear-info">
+                    <h3 class="ts-gear-name">{{item.name}}</h3>
+                    <p class="ts-gear-meta">{{item.type}}</p>
+                  </div>
+                  <div class="ts-gear-actions">
+                    <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+                {{/each}}
+              {{else}}
+                <p class="ts-empty">No hay equipo todavía.</p>
+              {{/if}}
+            </div>
+          </section>
+
+        </div>
+
+        {{!-- ========== TAB: INVENTORY ========== --}}
+        <div class="tab {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Armas y Armadura</h2>
+              <div class="ts-header-actions">
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="weapon"><i class="fas fa-plus"></i> Arma</button>
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="armor"><i class="fas fa-plus"></i> Armadura</button>
+              </div>
+            </div>
+            <div class="ts-table-wrap">
+              <table class="ts-table">
+                <thead>
+                  <tr>
+                    <th>Objeto</th>
+                    <th>Tipo</th>
+                    <th>Detalle</th>
+                    <th class="ts-col-controls">Controles</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each weapons as |item|}}
+                  <tr class="item" data-item-id="{{item._id}}">
+                    <td class="ts-item-name">
+                      <img class="ts-item-img" src="{{item.img}}" alt="{{item.name}}" />
+                      <span>{{item.name}}</span>
+                    </td>
+                    <td>{{item.type}}</td>
+                    <td>{{item.system.formula}}</td>
+                    <td class="ts-col-controls">
+                      <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                    </td>
+                  </tr>
+                  {{/each}}
+                  {{#each armor as |item|}}
+                  <tr class="item" data-item-id="{{item._id}}">
+                    <td class="ts-item-name">
+                      <img class="ts-item-img" src="{{item.img}}" alt="{{item.name}}" />
+                      <span>{{item.name}}</span>
+                    </td>
+                    <td>{{item.type}}</td>
+                    <td>{{item.system.description}}</td>
+                    <td class="ts-col-controls">
+                      <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                    </td>
+                  </tr>
+                  {{/each}}
+                  {{#unless weapons.length}}
+                    {{#unless armor.length}}
+                    <tr><td colspan="4" class="ts-empty">Sin armas ni armadura.</td></tr>
+                    {{/unless}}
+                  {{/unless}}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Mochila / Inventario</h2>
+              <div class="ts-header-actions">
+                <label class="ts-inline-field">Slots máx.
+                  <input type="number" name="system.inventory.maxSlots" value="{{system.inventory.maxSlots}}" data-dtype="Number" min="0" />
+                </label>
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="consumable"><i class="fas fa-plus"></i> Objeto</button>
+              </div>
+            </div>
+            <div class="ts-table-wrap">
+              <table class="ts-table">
+                <thead>
+                  <tr>
+                    <th>Objeto</th>
+                    <th>Cant.</th>
+                    <th>Descripción</th>
+                    <th class="ts-col-controls">Controles</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each consumables as |item|}}
+                  <tr class="item" data-item-id="{{item._id}}">
+                    <td class="ts-item-name">
+                      <img class="ts-item-img" src="{{item.img}}" alt="{{item.name}}" />
+                      <span>{{item.name}}</span>
+                    </td>
+                    <td>{{item.system.quantity}}</td>
+                    <td>{{item.system.description}}</td>
+                    <td class="ts-col-controls">
+                      <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                    </td>
+                  </tr>
+                  {{/each}}
+                  {{#unless consumables.length}}
+                  <tr><td colspan="4" class="ts-empty">Mochila vacía.</td></tr>
+                  {{/unless}}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Ingredientes y Componentes</h2>
+              <div class="ts-header-actions">
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="consumable"><i class="fas fa-plus"></i> Ingrediente</button>
+              </div>
+            </div>
+            <p class="ts-help">Los ingredientes se gestionan como objetos (tipo consumible). Usa el botón para agregarlos y la lista de mochila para verlos.</p>
+          </section>
+
+        </div>
+
+        {{!-- ========== TAB: FEATURES & SPELLS ========== --}}
+        <div class="tab {{tabs.features.cssClass}}" data-group="primary" data-tab="features">
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Dotes</h2>
+              <div class="ts-header-actions">
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="feature"><i class="fas fa-plus"></i> Dote</button>
+              </div>
+            </div>
+            <div class="ts-card-list">
+              {{#each features as |item|}}
+              <article class="ts-entry-card item" data-item-id="{{item._id}}">
+                <header class="ts-entry-header">
+                  <div class="ts-entry-title-wrap">
+                    <img class="ts-item-img" src="{{item.img}}" alt="{{item.name}}" />
+                    <div>
+                      <h3 class="ts-entry-title">{{item.name}}</h3>
+                      <p class="ts-entry-sub">Dote</p>
+                    </div>
+                  </div>
+                  <div class="ts-gear-actions">
+                    <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </header>
+                <div class="ts-entry-body">{{{item.system.description}}}</div>
+              </article>
+              {{/each}}
+              {{#unless features.length}}
+              <p class="ts-empty">Sin dotes todavía.</p>
+              {{/unless}}
+            </div>
+          </section>
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">Hechizos</h2>
+              <div class="ts-header-actions">
+                <button type="button" class="ts-btn" data-action="createDoc" data-type="spell"><i class="fas fa-plus"></i> Hechizo</button>
+              </div>
+            </div>
+            <div class="ts-card-list">
+              {{#each spells as |item|}}
+              <article class="ts-entry-card item" data-item-id="{{item._id}}">
+                <header class="ts-entry-header">
+                  <div class="ts-entry-title-wrap">
+                    <img class="ts-item-img" src="{{item.img}}" alt="{{item.name}}" />
+                    <div>
+                      <h3 class="ts-entry-title">{{item.name}}</h3>
+                      <p class="ts-entry-sub">Hechizo (Nv. {{item.system.spellLevel}})</p>
+                    </div>
+                  </div>
+                  <div class="ts-gear-actions">
+                    <button type="button" class="ts-icon-btn" data-action="viewDoc" title="Edit"><i class="fas fa-edit"></i></button>
+                    <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="Delete"><i class="fas fa-trash"></i></button>
+                  </div>
+                </header>
+                <div class="ts-entry-body">{{{item.system.description}}}</div>
+              </article>
+              {{/each}}
+              {{#unless spells.length}}
+              <p class="ts-empty">Sin hechizos todavía.</p>
+              {{/unless}}
+            </div>
+          </section>
+
+        </div>
 
       </section>
-    </div>
+    </main>
 
-    {{!-- Biography Tab --}}
-    <div class="tab biography" data-group="primary" data-tab="description">
-      {{!-- Editors must receive enriched text data from getData to properly handle rolls --}}
-      {{editor enrichedBiography target="system.biography" engine="prosemirror" button=true editable=editable}}
-    </div>
-
-    {{!-- Owned Items Tab --}}
-    <div class="tab items" data-group="primary" data-tab="items">
-       {{> "systems/twilight-sword/templates/actor/parts/actor-items.hbs"}}
-    </div>
-
-    {{!-- Owned Spells Tab --}}
-    <div class="tab spells" data-group="primary" data-tab="spells">
-      {{> "systems/twilight-sword/templates/actor/parts/actor-spells.hbs"}}
-    </div>
-
-    {{!-- Active Effects Tab --}}
-    <div class="tab effects flexcol" data-group="primary" data-tab="effects">
-      {{> "systems/twilight-sword/templates/actor/parts/actor-effects.hbs"}}
-    </div>
-
-  </section>
-</form>
+  </div>
+</div>

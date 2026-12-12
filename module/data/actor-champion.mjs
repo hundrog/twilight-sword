@@ -7,10 +7,50 @@ export default class TwilightSwordChampion extends TwilightSwordActorBase {
     const requiredInteger = { required: true, nullable: false, integer: true };
     const schema = super.defineSchema();
 
+    schema.details = new fields.SchemaField({
+      lineage: new fields.StringField({ required: true, blank: true }),
+    });
+
     schema.attributes = new fields.SchemaField({
       level: new fields.SchemaField({
         value: new fields.NumberField({ ...requiredInteger, initial: 1 })
       }),
+      ac: new fields.SchemaField({
+        value: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 })
+      }),
+    });
+
+    schema.hope = new fields.SchemaField({
+      value: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
+      max: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
+    });
+
+    schema.armor = new fields.SchemaField({
+      name: new fields.StringField({ required: true, blank: true }),
+      type: new fields.StringField({ required: true, blank: true }),
+    });
+
+    schema.currency = new fields.SchemaField({
+      green: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
+      blue: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
+      red: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
+    });
+
+    schema.conditions = new fields.SchemaField({
+      poison: new fields.BooleanField({ initial: false }),
+      stun: new fields.BooleanField({ initial: false }),
+      confusion: new fields.BooleanField({ initial: false }),
+      wound: new fields.BooleanField({ initial: false }),
+      fear: new fields.BooleanField({ initial: false }),
+      freeze: new fields.BooleanField({ initial: false }),
+      blind: new fields.BooleanField({ initial: false }),
+      silence: new fields.BooleanField({ initial: false }),
+      burn: new fields.BooleanField({ initial: false }),
+      ko: new fields.BooleanField({ initial: false }),
+    });
+
+    schema.inventory = new fields.SchemaField({
+      maxSlots: new fields.NumberField({ ...requiredInteger, initial: 16, min: 0 }),
     });
 
     // Iterate over ability names and create a new SchemaField for each.

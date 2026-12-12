@@ -3,253 +3,257 @@ import {
   prepareActiveEffectCategories,
 } from '../helpers/effects.mjs';
 
+const { api, sheets } = foundry.applications;
+
 /**
- * Extend the basic ActorSheet with some very simple modifications
- * @extends {ActorSheet}
+ * Extend the basic ActorSheetV2 with system-specific logic.
+ * @extends {ActorSheetV2}
  */
-export class TwilightSwordActorSheet extends ActorSheet {
+export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
   /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['twilight-sword', 'sheet', 'actor'],
-      width: 600,
-      height: 600,
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'features',
-        },
-      ],
-    });
-  }
+  static DEFAULT_OPTIONS = {
+    classes: ['twilight-sword', 'sheet', 'actor'],
+    position: {
+      width: 960,
+      height: 800,
+    },
+    window: {
+      resizable: true,
+    },
+    form: {
+      submitOnChange: true,
+    },
+    actions: {
+      editImage: TwilightSwordActorSheet._onEditImage,
+      viewDoc: TwilightSwordActorSheet._viewDoc,
+      createDoc: TwilightSwordActorSheet._createDoc,
+      deleteDoc: TwilightSwordActorSheet._deleteDoc,
+      roll: TwilightSwordActorSheet._onRoll,
+    },
+  };
 
   /** @override */
-  get template() {
-    return `systems/twilight-sword/templates/actor/actor-${this.actor.type}-sheet.hbs`;
+  static PARTS = {
+    form: {
+      template: 'systems/twilight-sword/templates/actor/actor-champion-sheet.hbs',
+      scrollable: [''],
+    },
+  };
+
+  /** @override */
+  tabGroups = {
+    primary: 'attributes',
+  };
+
+  /** @override */
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    // Use type-specific template (options.parts is the list of part IDs to render).
+    this.constructor.PARTS.form.template = `systems/twilight-sword/templates/actor/actor-${this.document.type}-sheet.hbs`;
   }
 
   /* -------------------------------------------- */
 
   /** @override */
-  async getData() {
-    // Retrieve the data structure from the base sheet. You can inspect or log
-    // the context variable to see the structure, but some key properties for
-    // sheets are the actor object, the data object, whether or not it's
-    // editable, the items array, and the effects array.
-    const context = super.getData();
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const actor = this.document;
+    const actorData = actor.toPlainObject();
 
-    // Use a safe clone of the actor data for further operations.
-    const actorData = this.document.toPlainObject();
-
-    // Add the actor's data to context.data for easier access, as well as flags.
+    context.actor = actor;
     context.system = actorData.system;
     context.flags = actorData.flags;
-
-    // Adding a pointer to CONFIG.TWILIGHT_SWORD
     context.config = CONFIG.TWILIGHT_SWORD;
+    context.isEditable = this.isEditable;
+    context.editable = this.isEditable;
+    context.isOwner = this.document.isOwner;
 
-    // Prepare champion data and items.
-    if (actorData.type == 'champion') {
-      this._prepareItems(context);
-      this._prepareCharacterData(context);
-    }
+    // Prepare items.
+    this._prepareItems(context);
 
-    // Prepare NPC/monster data and items.
-    if (actorData.type == 'npc' || actorData.type == 'monster') {
-      this._prepareItems(context);
-    }
-
-    // Enrich biography info for display
-    // Enrichment turns text like `[[/r 1d20]]` into buttons
+    // Enrich biography/notes for display.
     const TextEditorRef = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
-    context.enrichedBiography = await TextEditorRef.enrichHTML(
-      this.actor.system.biography,
-      {
-        // Whether to show secret blocks in the finished html
-        secrets: this.document.isOwner,
-        // Data to fill in for inline rolls
-        rollData: this.actor.getRollData(),
-        // Relative UUID resolution
-        relativeTo: this.actor,
-      }
-    );
+    const rollData = actor.getRollData();
+    context.enrichedBiography = await TextEditorRef.enrichHTML(actor.system.biography ?? '', {
+      secrets: this.document.isOwner,
+      rollData,
+      relativeTo: actor,
+    });
 
-    // Prepare active effects
-    context.effects = prepareActiveEffectCategories(
-      // A generator that returns all effects stored on the actor
-      // as well as any items
-      this.actor.allApplicableEffects()
-    );
+    // Prepare active effects.
+    context.effects = prepareActiveEffectCategories(actor.allApplicableEffects());
+
+    // Tabs
+    context.tabs = this._getTabsContext();
 
     return context;
   }
 
   /**
-   * Character-specific context modifications
-   *
-   * @param {object} context The context object to mutate
+   * Prepare tab metadata.
    */
-  _prepareCharacterData(context) {
-    // This is where you can enrich character-specific editor fields
-    // or setup anything else that's specific to this type
+  _getTabsContext() {
+    const active = this.tabGroups.primary ?? 'attributes';
+    const tabs = {
+      attributes: { id: 'attributes', group: 'primary', label: 'Atributos y Estado' },
+      inventory: { id: 'inventory', group: 'primary', label: 'Equipo e Inventario' },
+      features: { id: 'features', group: 'primary', label: 'Dotes y Hechizos' },
+    };
+    for (const [id, tab] of Object.entries(tabs)) {
+      tab.cssClass = id === active ? 'active' : '';
+      tab.active = id === active;
+    }
+    return tabs;
   }
 
   /**
    * Organize and classify Items for Actor sheets.
-   *
-   * @param {object} context The context object to mutate
    */
   _prepareItems(context) {
-    // Initialize containers.
+    const weapons = [];
+    const armor = [];
+    const consumables = [];
     const gear = [];
     const features = [];
-    const spells = {
-      0: [],
-      1: [],
-      2: [],
-      3: [],
-      4: [],
-      5: [],
-      6: [],
-      7: [],
-      8: [],
-      9: [],
-    };
+    const spells = [];
 
-    // Iterate through items, allocating to containers
-    for (let i of context.items) {
-      i.img = i.img || Item.DEFAULT_ICON;
-      // Append to gear.
-      if (['weapon', 'armor', 'consumable', 'item'].includes(i.type)) {
-        gear.push(i);
-      }
-      // Append to features.
-      else if (i.type === 'feature') {
-        features.push(i);
-      }
-      // Append to spells.
-      else if (i.type === 'spell') {
-        if (i.system.spellLevel != undefined) {
-          spells[i.system.spellLevel].push(i);
-        }
+    for (let i of this.document.items) {
+      const item = i.toPlainObject();
+      item.img = item.img || Item.DEFAULT_ICON;
+      if (i.type === 'weapon') {
+        weapons.push(item);
+        gear.push(item);
+      } else if (i.type === 'armor') {
+        armor.push(item);
+        gear.push(item);
+      } else if (i.type === 'consumable') {
+        consumables.push(item);
+        gear.push(item);
+      } else if (i.type === 'feature') {
+        features.push(item);
+      } else if (i.type === 'spell') {
+        spells.push(item);
+      } else if (i.type === 'item') {
+        gear.push(item);
       }
     }
 
-    // Assign and return
+    context.weapons = weapons;
+    context.armor = armor;
+    context.consumables = consumables;
     context.gear = gear;
     context.features = features;
     context.spells = spells;
+    context.inventoryUsed = consumables.length + weapons.length + armor.length;
   }
 
   /* -------------------------------------------- */
+  /*  Action Handlers                             */
+  /* -------------------------------------------- */
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    // Render the item sheet for viewing/editing prior to the editable check.
-    html.on('click', '.item-edit', (ev) => {
-      const li = $(ev.currentTarget).parents('.item');
-      const item = this.actor.items.get(li.data('itemId'));
-      item.sheet.render(true);
+  /**
+   * Handle changing a Document's image.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _onEditImage(event, target) {
+    const attr = target.dataset.edit;
+    const current = foundry.utils.getProperty(this.document, attr);
+    const FilePickerImpl = foundry.applications?.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    const fp = new FilePickerImpl({
+      type: 'image',
+      current,
+      callback: (path) => {
+        this.document.update({ [attr]: path });
+      },
+      top: this.position.top + 40,
+      left: this.position.left + 10,
     });
-
-    // -------------------------------------------------------------
-    // Everything below here is only needed if the sheet is editable
-    if (!this.isEditable) return;
-
-    // Add Inventory Item
-    html.on('click', '.item-create', this._onItemCreate.bind(this));
-
-    // Delete Inventory Item
-    html.on('click', '.item-delete', (ev) => {
-      const li = $(ev.currentTarget).parents('.item');
-      const item = this.actor.items.get(li.data('itemId'));
-      item.delete();
-      li.slideUp(200, () => this.render(false));
-    });
-
-    // Active Effect management
-    html.on('click', '.effect-control', (ev) => {
-      const row = ev.currentTarget.closest('li');
-      const document =
-        row.dataset.parentId === this.actor.id
-          ? this.actor
-          : this.actor.items.get(row.dataset.parentId);
-      onManageActiveEffect(ev, document);
-    });
-
-    // Rollable abilities.
-    html.on('click', '.rollable', this._onRoll.bind(this));
-
-    // Drag events for macros.
-    if (this.actor.isOwner) {
-      let handler = (ev) => this._onDragStart(ev);
-      html.find('li.item').each((i, li) => {
-        if (li.classList.contains('inventory-header')) return;
-        li.setAttribute('draggable', true);
-        li.addEventListener('dragstart', handler, false);
-      });
-    }
+    return fp.browse();
   }
 
   /**
-   * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
-   * @param {Event} event   The originating click event
-   * @private
+   * Render an owned item sheet.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  async _onItemCreate(event) {
-    event.preventDefault();
-    const header = event.currentTarget;
-    // Get the type of item to create.
-    const type = header.dataset.type;
-    // Grab any data associated with this control.
-    const data = foundry.utils.deepClone(header.dataset);
-    // Initialize a default name.
-    const name = `New ${type.capitalize()}`;
-    // Prepare the item object.
-    const itemData = {
-      name: name,
-      type: type,
-      system: data,
-    };
-    // Remove the type from the dataset since it's in the itemData.type prop.
-    delete itemData.system['type'];
+  static async _viewDoc(event, target) {
+    const doc = this._getEmbeddedDocument(target);
+    doc?.sheet.render(true);
+  }
 
-    // Finally, create the item!
-    return await Item.create(itemData, { parent: this.actor });
+  /**
+   * Create an owned item.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _createDoc(event, target) {
+    const type = target.dataset.type;
+    if (!type) return;
+    const name = `New ${type.capitalize()}`;
+    const itemData = {
+      name,
+      type,
+      system: {},
+    };
+    return await this.document.createEmbeddedDocuments('Item', [itemData]);
+  }
+
+  /**
+   * Delete an owned item.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _deleteDoc(event, target) {
+    const doc = this._getEmbeddedDocument(target);
+    await doc?.delete();
   }
 
   /**
    * Handle clickable rolls.
-   * @param {Event} event   The originating click event
-   * @private
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
    */
-  _onRoll(event) {
+  static async _onRoll(event, target) {
     event.preventDefault();
-    const element = event.currentTarget;
-    const dataset = element.dataset;
+    const dataset = target.dataset;
 
     // Handle item rolls.
-    if (dataset.rollType) {
-      if (dataset.rollType == 'item') {
-        const itemId = element.closest('.item').dataset.itemId;
-        const item = this.actor.items.get(itemId);
-        if (item) return item.roll();
-      }
+    if (dataset.rollType === 'item') {
+      const doc = this._getEmbeddedDocument(target);
+      if (doc) return doc.roll();
     }
 
     // Handle rolls that supply the formula directly.
     if (dataset.roll) {
-      let label = dataset.label ? `[ability] ${dataset.label}` : '';
-      let roll = new Roll(dataset.roll, this.actor.getRollData());
+      const label = dataset.label ? `[ability] ${dataset.label}` : '';
+      const roll = new Roll(dataset.roll, this.document.getRollData());
       roll.toMessage({
-        speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+        speaker: ChatMessage.getSpeaker({ actor: this.document }),
         flavor: label,
         rollMode: game.settings.get('core', 'rollMode'),
       });
       return roll;
     }
+  }
+
+  /**
+   * Fetches the embedded document representing the containing HTML element.
+   * @param {HTMLElement} target
+   * @returns {Item | ActiveEffect | null}
+   */
+  _getEmbeddedDocument(target) {
+    const li = target.closest('.item[data-item-id], .effect[data-effect-id]');
+    if (!li) return null;
+    if (li.dataset.itemId) return this.document.items.get(li.dataset.itemId);
+    if (li.dataset.effectId) {
+      const parentId = li.dataset.parentId;
+      if (parentId && parentId !== this.document.id) {
+        const parent = this.document.items.get(parentId);
+        return parent?.effects.get(li.dataset.effectId) ?? null;
+      }
+      return this.document.effects.get(li.dataset.effectId);
+    }
+    return null;
   }
 }

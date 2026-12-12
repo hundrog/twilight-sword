@@ -104,6 +104,9 @@
       },
       "spell": {
         "htmlFields": ["description", "gmNotes"]
+      },
+      "feature": {
+        "htmlFields": ["description"]
       }
     }
   },

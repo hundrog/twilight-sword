@@ -3,90 +3,113 @@ import {
   prepareActiveEffectCategories,
 } from '../helpers/effects.mjs';
 
+const { api, sheets } = foundry.applications;
+
 /**
- * Extend the basic ItemSheet with some very simple modifications
- * @extends {ItemSheet}
+ * Extend the basic ItemSheetV2 with system-specific logic.
+ * @extends {ItemSheetV2}
  */
-export class TwilightSwordItemSheet extends ItemSheet {
+export class TwilightSwordItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
   /** @override */
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      classes: ['twilight-sword', 'sheet', 'item'],
+  static DEFAULT_OPTIONS = {
+    classes: ['twilight-sword', 'sheet', 'item'],
+    position: {
       width: 520,
       height: 480,
-      tabs: [
-        {
-          navSelector: '.sheet-tabs',
-          contentSelector: '.sheet-body',
-          initial: 'description',
-        },
-      ],
-    });
+    },
+    window: {
+      resizable: true,
+    },
+    form: {
+      submitOnChange: true,
+    },
+    actions: {
+      editImage: TwilightSwordItemSheet._onEditImage,
+      viewDoc: TwilightSwordItemSheet._viewDoc,
+      createDoc: TwilightSwordItemSheet._createDoc,
+      deleteDoc: TwilightSwordItemSheet._deleteDoc,
+    },
+  };
+
+  /** @override */
+  static PARTS = {
+    form: {
+      template: 'systems/twilight-sword/templates/item/item-sheet.hbs',
+      scrollable: [''],
+    },
+  };
+
+  tabGroups = {
+    primary: 'description',
+  };
+
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    // options.parts is the list of part IDs to render.
+    this.constructor.PARTS.form.template = `systems/twilight-sword/templates/item/item-${this.document.type}-sheet.hbs`;
   }
 
   /** @override */
-  get template() {
-    const path = 'systems/twilight-sword/templates/item';
-    // Return a single sheet for all item types.
-    // return `${path}/item-sheet.hbs`;
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const item = this.document;
+    const itemData = item.toPlainObject();
 
-    // Alternatively, you could use the following return statement to do a
-    // unique item sheet by type, like `weapon-sheet.hbs`.
-    return `${path}/item-${this.item.type}-sheet.hbs`;
-  }
-
-  /* -------------------------------------------- */
-
-  /** @override */
-  async getData() {
-    // Retrieve base data structure.
-    const context = super.getData();
-
-    // Use a safe clone of the item data for further operations.
-    const itemData = this.document.toPlainObject();
-
-    // Enrich description info for display
-    // Enrichment turns text like `[[/r 1d20]]` into buttons
-    const TextEditorRef = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
-    context.enrichedDescription = await TextEditorRef.enrichHTML(
-      this.item.system.description,
-      {
-        // Whether to show secret blocks in the finished html
-        secrets: this.document.isOwner,
-        // Data to fill in for inline rolls
-        rollData: this.item.getRollData(),
-        // Relative UUID resolution
-        relativeTo: this.item,
-      }
-    );
-
-    // Add the item's data to context.data for easier access, as well as flags.
+    context.item = item;
     context.system = itemData.system;
     context.flags = itemData.flags;
-
-    // Adding a pointer to CONFIG.TWILIGHT_SWORD
     context.config = CONFIG.TWILIGHT_SWORD;
+    context.isEditable = this.isEditable;
+    context.editable = this.isEditable;
 
-    // Prepare active effects for easier access
-    context.effects = prepareActiveEffectCategories(this.item.effects);
+    const TextEditorRef = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
+    context.enrichedDescription = await TextEditorRef.enrichHTML(item.system.description ?? '', {
+      secrets: this.document.isOwner,
+      rollData: item.getRollData(),
+      relativeTo: item,
+    });
 
+    context.effects = prepareActiveEffectCategories(item.effects);
     return context;
   }
 
-  /* -------------------------------------------- */
+  static async _onEditImage(event, target) {
+    const attr = target.dataset.edit;
+    const current = foundry.utils.getProperty(this.document, attr);
+    const FilePickerImpl = foundry.applications?.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
+    const fp = new FilePickerImpl({
+      type: 'image',
+      current,
+      callback: (path) => {
+        this.document.update({ [attr]: path });
+      },
+      top: this.position.top + 40,
+      left: this.position.left + 10,
+    });
+    return fp.browse();
+  }
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
+  static async _viewDoc(event, target) {
+    const li = target.closest('.effect[data-effect-id]');
+    const effect = li ? this.document.effects.get(li.dataset.effectId) : null;
+    effect?.sheet.render(true);
+  }
 
-    // Everything below here is only needed if the sheet is editable
-    if (!this.isEditable) return;
+  static async _createDoc(event, target) {
+    // For items, effects are the primary embedded docs; keep simple.
+    const type = target.dataset.type;
+    if (type !== 'effect') return;
+    return await this.document.createEmbeddedDocuments('ActiveEffect', [{
+      name: 'New Effect',
+      icon: 'icons/svg/aura.svg',
+      origin: this.document.uuid,
+      disabled: false,
+    }]);
+  }
 
-    // Roll handlers, click handlers, etc. would go here.
-
-    // Active Effect management
-    html.on('click', '.effect-control', (ev) =>
-      onManageActiveEffect(ev, this.item)
-    );
+  static async _deleteDoc(event, target) {
+    const li = target.closest('.effect[data-effect-id]');
+    const effect = li ? this.document.effects.get(li.dataset.effectId) : null;
+    await effect?.delete();
   }
 }
