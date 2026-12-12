@@ -61,27 +61,6 @@
         </div>
       </div>
 
-      <div class="ts-panel">
-        <div class="ts-panel-header">
-          <span class="ts-panel-title">{{localize "TWILIGHT_SWORD.Label.Zin"}}</span>
-          <span class="ts-panel-sub">{{localize "TWILIGHT_SWORD.Label.Gems"}}</span>
-        </div>
-        <div class="ts-zin-grid">
-          <label class="ts-zin-field">
-            <span class="ts-zin-label ts-zin-green">{{localize "TWILIGHT_SWORD.Label.Green"}}</span>
-            <input type="number" name="system.currency.green" value="{{system.currency.green}}" data-dtype="Number" min="0" />
-          </label>
-          <label class="ts-zin-field">
-            <span class="ts-zin-label ts-zin-blue">{{localize "TWILIGHT_SWORD.Label.Blue"}}</span>
-            <input type="number" name="system.currency.blue" value="{{system.currency.blue}}" data-dtype="Number" min="0" />
-          </label>
-          <label class="ts-zin-field">
-            <span class="ts-zin-label ts-zin-red">{{localize "TWILIGHT_SWORD.Label.Red"}}</span>
-            <input type="number" name="system.currency.red" value="{{system.currency.red}}" data-dtype="Number" min="0" />
-          </label>
-        </div>
-      </div>
-
     </aside>
 
     {{!-- ==================== MAIN ==================== --}}
@@ -138,7 +117,7 @@
               <label class="ts-condition"><input type="checkbox" name="system.conditions.blind" {{checked system.conditions.blind}} /><span class="ts-condition-indicator ts-cond-blind"><i class="fas fa-eye-slash"></i></span><span class="ts-condition-name">{{localize "TWILIGHT_SWORD.Condition.Blind"}}</span></label>
               <label class="ts-condition"><input type="checkbox" name="system.conditions.silence" {{checked system.conditions.silence}} /><span class="ts-condition-indicator ts-cond-silence"><i class="fas fa-comment-slash"></i></span><span class="ts-condition-name">{{localize "TWILIGHT_SWORD.Condition.Silence"}}</span></label>
               <label class="ts-condition"><input type="checkbox" name="system.conditions.burn" {{checked system.conditions.burn}} /><span class="ts-condition-indicator ts-cond-burn"><i class="fas fa-fire"></i></span><span class="ts-condition-name">{{localize "TWILIGHT_SWORD.Condition.Burn"}}</span></label>
-              <label class="ts-condition"><input type="checkbox" name="system.conditions.ko" {{checked system.conditions.ko}} /><span class="ts-condition-indicator ts-cond-ko"><i class="fas fa-skull"></i></span><span class="ts-condition-name">{{localize "TWILIGHT_SWORD.Condition.Ko"}}</span></label>
+              <label class="ts-condition ts-condition-full"><input type="checkbox" name="system.conditions.ko" {{checked system.conditions.ko}} /><span class="ts-condition-indicator ts-cond-ko"><i class="fas fa-skull"></i></span><span class="ts-condition-name">{{localize "TWILIGHT_SWORD.Condition.Ko"}}</span></label>
             </div>
           </section>
 
@@ -170,6 +149,27 @@
 
         {{!-- ========== TAB: INVENTORY ========== --}}
         <div class="tab {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+
+          <section class="ts-section">
+            <div class="ts-section-header">
+              <h2 class="ts-section-title">{{localize "TWILIGHT_SWORD.Label.Zin"}}</h2>
+              <span class="ts-section-hint">{{localize "TWILIGHT_SWORD.Label.Gems"}}</span>
+            </div>
+            <div class="ts-zin-grid ts-zin-grid-row">
+              <label class="ts-zin-field">
+                <span class="ts-zin-label ts-zin-green">{{localize "TWILIGHT_SWORD.Label.Green"}}</span>
+                <input type="number" name="system.currency.green" value="{{system.currency.green}}" data-dtype="Number" min="0" />
+              </label>
+              <label class="ts-zin-field">
+                <span class="ts-zin-label ts-zin-blue">{{localize "TWILIGHT_SWORD.Label.Blue"}}</span>
+                <input type="number" name="system.currency.blue" value="{{system.currency.blue}}" data-dtype="Number" min="0" />
+              </label>
+              <label class="ts-zin-field">
+                <span class="ts-zin-label ts-zin-red">{{localize "TWILIGHT_SWORD.Label.Red"}}</span>
+                <input type="number" name="system.currency.red" value="{{system.currency.red}}" data-dtype="Number" min="0" />
+              </label>
+            </div>
+          </section>
 
           <section class="ts-section">
             <div class="ts-section-header">

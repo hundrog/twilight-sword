@@ -291,8 +291,11 @@
 /* Conditions */
 .ts-champion-sheet .ts-conditions-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+.ts-champion-sheet .ts-condition-full {
+  grid-column: 1 / -1;
 }
 .ts-champion-sheet .ts-condition {
   display: flex;
@@ -474,6 +477,7 @@
 .twilight-sword.sheet .window-content form,
 .twilight-sword.sheet .window-content [data-application-part] {
   background: #fef9ee;
+  color: #1d1c15;
 }
 
 /* Override Foundry V2 default input background */
@@ -482,4 +486,27 @@
 .twilight-sword.sheet .window-content textarea {
   background: #fff;
   color: #1d1c15;
+}
+
+/* Zin row in inventory tab */
+.ts-champion-sheet .ts-zin-grid-row .ts-zin-field {
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+.ts-champion-sheet .ts-zin-grid-row .ts-zin-field input {
+  width: 90px;
+}
+
+/* Item sheet tabs / links contrast */
+.twilight-sword.sheet .sheet-tabs .item,
+.twilight-sword.sheet .tabs .item {
+  color: #3f4949;
+}
+.twilight-sword.sheet .sheet-tabs .item.active,
+.twilight-sword.sheet .sheet-tabs .item:hover,
+.twilight-sword.sheet .tabs .item.active,
+.twilight-sword.sheet .tabs .item:hover {
+  color: #005055;
+  text-shadow: none;
 }
