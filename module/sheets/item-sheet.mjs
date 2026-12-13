@@ -39,8 +39,16 @@ export class TwilightSwordItemSheet extends api.HandlebarsApplicationMixin(sheet
     },
   };
 
-  tabGroups = {
-    primary: 'description',
+  /** @override */
+  static TABS = {
+    primary: {
+      tabs: [
+        { id: 'description', label: 'TWILIGHT_SWORD.Tabs.Description' },
+        { id: 'attributes', label: 'TWILIGHT_SWORD.Tabs.Attributes' },
+        { id: 'effects', label: 'TWILIGHT_SWORD.Tabs.Effects' },
+      ],
+      initial: 'description',
+    },
   };
 
   _configureRenderOptions(options) {

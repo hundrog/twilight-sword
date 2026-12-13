@@ -20,15 +20,15 @@
 
   {{! Sheet Tab Navigation }}
   <nav class='sheet-tabs tabs' data-group='primary'>
-    <a class='item active' data-action='tab' data-group='primary' data-tab='description'>Description</a>
-    <a class='item' data-action='tab' data-group='primary' data-tab='attributes'>Attributes</a>
+    <a class='item {{tabs.description.cssClass}}' data-action='tab' data-group='primary' data-tab='description'>Description</a>
+    <a class='item {{tabs.attributes.cssClass}}' data-action='tab' data-group='primary' data-tab='attributes'>Attributes</a>
   </nav>
 
   {{! Sheet Body }}
   <section class='sheet-body'>
 
     {{! Description Tab }}
-    <div class='tab active' data-group='primary' data-tab='description'>
+    <div class='tab {{tabs.description.cssClass}}' data-group='primary' data-tab='description'>
       {{! Editors must receive enriched text data from getData to properly handle rolls }}
       {{#if editable}}
         <prose-mirror name="system.description" data-document-uuid="{{item.uuid}}" value="{{system.description}}" collaborate="true" toggled="true">
@@ -40,7 +40,7 @@
     </div>
 
     {{! Attributes Tab }}
-    <div class='tab attributes' data-group='primary' data-tab='attributes'>
+    <div class='tab {{tabs.attributes.cssClass}}' data-group='primary' data-tab='attributes'>
       {{! As you add new fields, add them in here! }}
     </div>
   </section>
