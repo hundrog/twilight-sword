@@ -29,6 +29,7 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
       createDoc: TwilightSwordActorSheet._createDoc,
       deleteDoc: TwilightSwordActorSheet._deleteDoc,
       roll: TwilightSwordActorSheet._onRoll,
+      toggleEquip: TwilightSwordActorSheet._toggleEquip,
     },
   };
 
@@ -122,19 +123,18 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
       item.img = item.img || Item.DEFAULT_ICON;
       if (i.type === 'weapon') {
         weapons.push(item);
-        gear.push(item);
+        if (i.system.equipped) gear.push(item);
       } else if (i.type === 'armor') {
         armor.push(item);
-        gear.push(item);
+        if (i.system.equipped) gear.push(item);
       } else if (i.type === 'consumable') {
         consumables.push(item);
-        gear.push(item);
       } else if (i.type === 'feature') {
         features.push(item);
       } else if (i.type === 'spell') {
         spells.push(item);
       } else if (i.type === 'item') {
-        gear.push(item);
+        if (i.system.equipped) gear.push(item);
       }
     }
 
@@ -207,6 +207,37 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
   static async _deleteDoc(event, target) {
     const doc = this._getEmbeddedDocument(target);
     await doc?.delete();
+  }
+
+  /**
+   * Toggle equip state for an armor item. Equipping an armor sets the actor's AC.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _toggleEquip(event, target) {
+    const doc = this._getEmbeddedDocument(target);
+    if (!doc) return;
+
+    const actor = this.document;
+    const isArmor = doc.type === 'armor';
+    const willEquip = !doc.system.equipped;
+
+    if (isArmor) {
+      const updates = [];
+      for (const item of actor.items) {
+        if (item.type !== 'armor') continue;
+        if (item.id === doc.id) updates.push({ _id: item.id, 'system.equipped': willEquip });
+        else if (item.system.equipped) updates.push({ _id: item.id, 'system.equipped': false });
+      }
+      if (updates.length) await actor.updateEmbeddedDocuments('Item', updates);
+
+      const armorValue = willEquip ? Number(doc.system.armor ?? 0) : 0;
+      await actor.update({ 'system.attributes.ac.value': armorValue });
+      return;
+    }
+
+    // Generic toggle for non-armor items.
+    await doc.update({ 'system.equipped': willEquip });
   }
 
   /**

@@ -876,3 +876,9 @@
   color: #005055;
   text-shadow: none;
 }
+
+/* Equipped/active icon button */
+.ts-champion-sheet .ts-icon-btn.is-active {
+  background: #005055;
+  color: #fff;
+}

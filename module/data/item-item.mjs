@@ -10,6 +10,10 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
     schema.quantity = new fields.NumberField({ ...requiredInteger, initial: 1, min: 1 });
     schema.weight = new fields.NumberField({ required: true, nullable: false, initial: 0, min: 0 });
 
+    // Armor value provided by this item (used by armor type).
+    schema.armor = new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 });
+    schema.equipped = new fields.BooleanField({ initial: false });
+
     // Break down roll formula into three independent fields
     // schema.roll = new fields.SchemaField({
     //   diceNum: new fields.NumberField({ ...requiredInteger, initial: 1, min: 1 }),
@@ -23,9 +27,10 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
   }
 
   prepareDerivedData() {
-    // Build the formula dynamically using string interpolation
+    // Build the formula dynamically using string interpolation when roll data exists.
     const roll = this.roll;
-
-    this.formula = `${roll.diceNum}${roll.diceSize}${roll.diceBonus}`
+    if (roll?.diceNum && roll?.diceSize) {
+      this.formula = `${roll.diceNum}${roll.diceSize}${roll.diceBonus ?? ''}`;
+    }
   }
 }

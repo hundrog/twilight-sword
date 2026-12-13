@@ -131,11 +131,7 @@
                 <div class="ts-gear-card item" data-item-id="{{item._id}}">
                   <div class="ts-gear-info">
                     <h3 class="ts-gear-name">{{item.name}}</h3>
-                    <p class="ts-gear-meta">{{item.type}}</p>
-                  </div>
-                  <div class="ts-gear-actions">
-                    <button type="button" class="ts-icon-btn" data-action="viewDoc" title="{{localize "TWILIGHT_SWORD.Action.Edit"}}"><i class="fas fa-edit"></i></button>
-                    <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="{{localize "TWILIGHT_SWORD.Action.Delete"}}"><i class="fas fa-trash"></i></button>
+                    <p class="ts-gear-meta">{{item.type}}{{#if item.system.equipped}} · {{localize "TWILIGHT_SWORD.Label.Equipped"}}{{/if}}</p>
                   </div>
                 </div>
                 {{/each}}
@@ -186,6 +182,7 @@
                     <th>{{localize "TWILIGHT_SWORD.Label.Name"}}</th>
                     <th>{{localize "TWILIGHT_SWORD.Label.Type"}}</th>
                     <th>{{localize "TWILIGHT_SWORD.Label.Detail"}}</th>
+                    <th>{{localize "TWILIGHT_SWORD.Label.Equipped"}}</th>
                     <th class="ts-col-controls">{{localize "TWILIGHT_SWORD.Label.Controls"}}</th>
                   </tr>
                 </thead>
@@ -198,6 +195,7 @@
                     </td>
                     <td>{{item.type}}</td>
                     <td>{{item.system.formula}}</td>
+                    <td><input type="checkbox" {{checked item.system.equipped}} data-action="toggleEquip" title="{{localize "TWILIGHT_SWORD.Action.Equip"}}" /></td>
                     <td class="ts-col-controls">
                       <button type="button" class="ts-icon-btn" data-action="viewDoc" title="{{localize "TWILIGHT_SWORD.Action.Edit"}}"><i class="fas fa-edit"></i></button>
                       <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="{{localize "TWILIGHT_SWORD.Action.Delete"}}"><i class="fas fa-trash"></i></button>
@@ -211,7 +209,8 @@
                       <span>{{item.name}}</span>
                     </td>
                     <td>{{item.type}}</td>
-                    <td>{{item.system.description}}</td>
+                    <td>{{localize "TWILIGHT_SWORD.Label.Armor"}}: {{item.system.armor}}</td>
+                    <td><input type="checkbox" {{checked item.system.equipped}} data-action="toggleEquip" title="{{localize "TWILIGHT_SWORD.Action.Equip"}}" /></td>
                     <td class="ts-col-controls">
                       <button type="button" class="ts-icon-btn" data-action="viewDoc" title="{{localize "TWILIGHT_SWORD.Action.Edit"}}"><i class="fas fa-edit"></i></button>
                       <button type="button" class="ts-icon-btn" data-action="deleteDoc" title="{{localize "TWILIGHT_SWORD.Action.Delete"}}"><i class="fas fa-trash"></i></button>
@@ -220,7 +219,7 @@
                   {{/each}}
                   {{#unless weapons.length}}
                     {{#unless armor.length}}
-                    <tr><td colspan="4" class="ts-empty">{{localize "TWILIGHT_SWORD.Empty.WeaponsArmor"}}</td></tr>
+                    <tr><td colspan="5" class="ts-empty">{{localize "TWILIGHT_SWORD.Empty.WeaponsArmor"}}</td></tr>
                     {{/unless}}
                   {{/unless}}
                 </tbody>

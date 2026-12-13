@@ -53,7 +53,8 @@
       "Quantity": "Qty.",
       "SlotsMax": "Max slots",
       "Lineage": "Way - Lineage",
-      "CRXP": "CR / XP"
+      "CRXP": "CR / XP",
+      "Equipped": "Equipped"
     },
     "Hint": {
       "RollAttribute": "Click the die to roll",
@@ -68,6 +69,7 @@
       "AddIngredient": "Ingredient",
       "AddFeature": "Feat",
       "AddSpell": "Spell",
+      "Equip": "Equip / Unequip",
       "Edit": "Edit",
       "Delete": "Delete"
     },
