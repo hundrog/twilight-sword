@@ -14,6 +14,9 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
     schema.armor = new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 });
     schema.equipped = new fields.BooleanField({ initial: false });
 
+    // Ability used to attack with a weapon.
+    schema.attribute = new fields.StringField({ required: true, blank: true, initial: 'str' });
+
     // Break down roll formula into three independent fields
     // schema.roll = new fields.SchemaField({
     //   diceNum: new fields.NumberField({ ...requiredInteger, initial: 1, min: 1 }),

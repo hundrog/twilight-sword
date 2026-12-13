@@ -54,7 +54,8 @@
       "SlotsMax": "Max slots",
       "Lineage": "Way - Lineage",
       "CRXP": "CR / XP",
-      "Equipped": "Equipped"
+      "Equipped": "Equipped",
+      "AttackAttribute": "Attack Attribute"
     },
     "Hint": {
       "RollAttribute": "Click the die to roll",
@@ -70,6 +71,7 @@
       "AddFeature": "Feat",
       "AddSpell": "Spell",
       "Equip": "Equip / Unequip",
+      "Attack": "Attack",
       "Edit": "Edit",
       "Delete": "Delete"
     },
