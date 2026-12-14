@@ -1,4 +1,5 @@
 import TwilightSwordItemBase from "./base-item.mjs";
+import { TWILIGHT_SWORD } from "../helpers/config.mjs";
 
 export default class TwilightSwordItem extends TwilightSwordItemBase {
 
@@ -27,6 +28,14 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
     });
     schema.slots = new fields.NumberField({ ...requiredInteger, initial: 1, min: 0 });
     schema.zin = new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 });
+
+    // Weapon feats (labels only for now, no mechanical effects).
+    schema.feats = new fields.SchemaField(
+      Object.fromEntries(Object.keys(TWILIGHT_SWORD.weaponFeats).map((key) => (
+        [key, new fields.BooleanField({ initial: false })]
+      ))),
+      { initial: {} }
+    );
 
     // Break down roll formula into three independent fields
     // schema.roll = new fields.SchemaField({

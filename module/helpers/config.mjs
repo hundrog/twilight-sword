@@ -24,3 +24,22 @@ TWILIGHT_SWORD.abilityAbbreviations = {
   cha: 'TWILIGHT_SWORD.Ability.Cha.abbr',                                                                                                                                                                  
   ste: 'TWILIGHT_SWORD.Ability.Ste.abbr',                                                                                                                                                                  
 };
+
+/**
+ * Weapon feats. For now only their labels are shown; no mechanical effects.
+ * @type {Object<string, string>}
+ */
+TWILIGHT_SWORD.weaponFeats = {
+  accurate: 'TWILIGHT_SWORD.WeaponFeat.Accurate',
+  arcane: 'TWILIGHT_SWORD.WeaponFeat.Arcane',
+  boomerang: 'TWILIGHT_SWORD.WeaponFeat.Boomerang',
+  defensive: 'TWILIGHT_SWORD.WeaponFeat.Defensive',
+  elemental: 'TWILIGHT_SWORD.WeaponFeat.Elemental',
+  finesse: 'TWILIGHT_SWORD.WeaponFeat.Finesse',
+  heavy: 'TWILIGHT_SWORD.WeaponFeat.Heavy',
+  magic: 'TWILIGHT_SWORD.WeaponFeat.Magic',
+  small: 'TWILIGHT_SWORD.WeaponFeat.Small',
+  thrown: 'TWILIGHT_SWORD.WeaponFeat.Thrown',
+  twoHanded: 'TWILIGHT_SWORD.WeaponFeat.TwoHanded',
+  versatile: 'TWILIGHT_SWORD.WeaponFeat.Versatile',
+};

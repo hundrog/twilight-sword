@@ -47,6 +47,14 @@
 
     {{! Description Tab }}
     <div class='tab {{tabs.description.cssClass}}' data-group='primary' data-tab='description'>
+      {{! Weapon feats are part of the item description (labels only for now). }}
+      {{#if weaponFeatLabels.length}}
+      <div class='ts-feat-badges'>
+        {{#each weaponFeatLabels as |feat|}}
+          <span class='ts-feat-badge'>{{feat}}</span>
+        {{/each}}
+      </div>
+      {{/if}}
       {{! Editors must receive enriched text data from getData to properly handle rolls }}
       {{#if editable}}
         <prose-mirror name="system.description" data-document-uuid="{{item.uuid}}" value="{{system.description}}" collaborate="true" toggled="true">
@@ -110,6 +118,17 @@
             <input type='checkbox' name='system.equipped' {{checked system.equipped}} />
             {{localize "TWILIGHT_SWORD.Label.Equipped"}}
           </label>
+        </div>
+        <div class='resource grid-span-2'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.WeaponFeats"}}</label>
+          <div class='ts-weapon-feats'>
+            {{#each weaponFeats as |feat|}}
+            <label class='ts-weapon-feat'>
+              <input type='checkbox' name='system.feats.{{feat.key}}' {{checked feat.selected}} />
+              {{feat.label}}
+            </label>
+            {{/each}}
+          </div>
         </div>
       </div>
     </div>

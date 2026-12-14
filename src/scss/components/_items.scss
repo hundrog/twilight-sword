@@ -119,3 +119,43 @@
   flex: 0 0 200px;
   padding: 0 8px;
 }
+
+// Weapon feats
+.ts-weapon-feats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 6px;
+  margin-top: 4px;
+}
+
+.ts-weapon-feat {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+
+  input {
+    flex: 0 0 14px;
+    margin: 0;
+  }
+}
+
+.ts-feat-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.ts-feat-badge {
+  padding: 1px 5px;
+  border: $border-groove;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.ts-feat-list {
+  font-size: 11px;
+  color: $c-dark;
+}

@@ -913,3 +913,36 @@
 .ts-damage-btn:hover {
   background: #1d1c15;
 }
+.twilight-sword .ts-weapon-feats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 6px;
+  margin-top: 4px;
+}
+.twilight-sword .ts-weapon-feat {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+.twilight-sword .ts-weapon-feat input {
+  flex: 0 0 14px;
+  margin: 0;
+}
+.twilight-sword .ts-feat-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.twilight-sword .ts-feat-badge {
+  padding: 1px 5px;
+  border: 2px groove #eeede0;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.twilight-sword .ts-feat-list {
+  font-size: 11px;
+  color: #191813;
+}

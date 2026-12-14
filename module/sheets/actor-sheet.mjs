@@ -121,6 +121,10 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
       item.img = item.img || Item.DEFAULT_ICON;
       if (i.type === 'weapon') {
         item.damageLabel = `${item.system.damage?.diceNum ?? 1}${item.system.damage?.diceSize ?? 'd6'}`;
+        item.featLabels = Object.entries(CONFIG.TWILIGHT_SWORD.weaponFeats ?? {})
+          .filter(([key]) => i.system.feats?.[key])
+          .map(([, label]) => game.i18n.localize(label))
+          .join(' · ');
         weapons.push(item);
         if (i.system.equipped) gear.push(item);
       } else if (i.type === 'armor') {

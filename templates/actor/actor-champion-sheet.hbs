@@ -132,7 +132,7 @@
                   <div class="ts-gear-info">
                     <h3 class="ts-gear-name">{{item.name}}</h3>
                     <p class="ts-gear-meta">
-                      {{#if (eq item.type "weapon")}} {{localize "TWILIGHT_SWORD.Label.Armor"}}: {{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}{{/if}}
+                      {{#if (eq item.type "weapon")}} {{localize "TWILIGHT_SWORD.Label.Weapon"}}: {{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}{{#if item.featLabels}}<br /><span class="ts-feat-list">{{item.featLabels}}</span>{{/if}}{{/if}}
                       {{#if (eq item.type "armor")}} {{localize "TWILIGHT_SWORD.Label.Armor"}}: {{item.system.armor}} · {{item.armorTypeLabel}}{{/if}}
                     </p>
                   </div>
@@ -202,7 +202,7 @@
                       <span>{{item.name}}</span>
                     </td>
                     <td>{{item.type}}</td>
-                    <td>{{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}</td>
+                    <td>{{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}{{#if item.featLabels}}<br /><span class='ts-feat-list'>{{item.featLabels}}</span>{{/if}}</td>
                     <td><input type="checkbox" {{checked item.system.equipped}} data-action="toggleEquip" title="{{localize "TWILIGHT_SWORD.Action.Equip"}}" /></td>
                     <td class="ts-col-controls">
                       <button type="button" class="ts-icon-btn" data-action="viewDoc" title="{{localize "TWILIGHT_SWORD.Action.Edit"}}"><i class="fas fa-edit"></i></button>

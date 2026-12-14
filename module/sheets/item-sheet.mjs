@@ -73,6 +73,18 @@ export class TwilightSwordItemSheet extends api.HandlebarsApplicationMixin(sheet
     context.isEditable = this.isEditable;
     context.editable = this.isEditable;
 
+    // Weapon feats: available choices plus the selected labels for the description.
+    const allFeats = CONFIG.TWILIGHT_SWORD.weaponFeats ?? {};
+    const selectedFeats = item.system.feats ?? {};
+    context.weaponFeats = Object.entries(allFeats).map(([key, label]) => ({
+      key,
+      label: game.i18n.localize(label),
+      selected: !!selectedFeats[key],
+    }));
+    context.weaponFeatLabels = Object.keys(allFeats)
+      .filter((key) => selectedFeats[key])
+      .map((key) => game.i18n.localize(allFeats[key]));
+
     const TextEditorRef = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
     context.enrichedDescription = await TextEditorRef.enrichHTML(item.system.description ?? '', {
       secrets: this.document.isOwner,

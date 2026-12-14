@@ -84,7 +84,9 @@
       "Damage": "Damage",
       "Slots": "Slots",
       "DiceCount": "Number of dice",
-      "DieType": "Die type"
+      "DieType": "Die type",
+      "Weapon": "Weapon",
+      "WeaponFeats": "Weapon Feats"
     },
     "Hint": {
       "RollAttribute": "Click the die to roll",
@@ -164,6 +166,20 @@
       "Light": "LIGHT",
       "Medium": "MEDIUM",
       "Heavy": "HEAVY"
+    },
+    "WeaponFeat": {
+      "Accurate": "ACCURATE",
+      "Arcane": "ARCANE",
+      "Boomerang": "BOOMERANG",
+      "Defensive": "DEFENSIVE",
+      "Elemental": "ELEMENTAL",
+      "Finesse": "FINESSE",
+      "Heavy": "HEAVY",
+      "Magic": "MAGIC",
+      "Small": "SMALL",
+      "Thrown": "THROWN",
+      "TwoHanded": "TWO-HANDED",
+      "Versatile": "VERSATILE"
     }
   },
   "TYPES": {
