@@ -122,6 +122,7 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
       const item = i.toPlainObject();
       item.img = item.img || Item.DEFAULT_ICON;
       if (i.type === 'weapon') {
+        item.damageLabel = `${item.system.damage?.diceNum ?? 1}${item.system.damage?.diceSize ?? 'd6'}`;
         weapons.push(item);
         if (i.system.equipped) gear.push(item);
       } else if (i.type === 'armor') {
@@ -264,7 +265,14 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
       const key = doc.system.attribute || 'str';
       const score = Number(this.document.system.abilities?.[key]?.value ?? 0);
       const abilityLabel = game.i18n.localize(CONFIG.TWILIGHT_SWORD.abilities[key] ?? key);
-      return this._rollUnderD12({ score, label: doc.name, detail: abilityLabel });
+      const damage = `${doc.system.damage?.diceNum ?? 1}${doc.system.damage?.diceSize ?? 'd6'}`;
+      return this._rollUnderD12({
+        score,
+        label: doc.name,
+        detail: `${abilityLabel} · ${damage}`,
+        damage,
+        itemUuid: doc.uuid,
+      });
     }
 
     // Handle rolls that supply the formula directly.
@@ -286,8 +294,10 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
    * @param {number} options.score  Target score to roll under.
    * @param {string} options.label  Roll label (ability or item name).
    * @param {string} [options.detail]  Optional secondary label, e.g. the weapon's ability.
+   * @param {string} [options.damage]  Damage formula offered when the roll succeeds.
+   * @param {string} [options.itemUuid]  UUID of the weapon that provides the damage.
    */
-  async _rollUnderD12({ score, label, detail }) {
+  async _rollUnderD12({ score, label, detail, damage, itemUuid }) {
     const roll = await new Roll('1d12').evaluate();
     const die = roll.total;
 
@@ -297,10 +307,16 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
     else if (die <= score) outcomeKey = 'TWILIGHT_SWORD.Roll.Success';
     else outcomeKey = 'TWILIGHT_SWORD.Roll.Failure';
 
+    const success = die === 1 || (die < 12 && die <= score);
     const outcome = game.i18n.localize(outcomeKey);
     const detailText = detail ? ` (${detail})` : '';
+    let button = '';
+    if (success && damage && itemUuid) {
+      const buttonLabel = game.i18n.format('TWILIGHT_SWORD.Roll.RollDamage', { damage });
+      button = `<div class="ts-damage-action"><button type="button" class="ts-damage-btn" data-item-uuid="${itemUuid}" data-formula="${damage}"><i class="fas fa-dice"></i> ${buttonLabel}</button></div>`;
+    }
     const content = `<p><strong>${label}</strong>${detailText} (${game.i18n.localize('TWILIGHT_SWORD.Roll.Target')}: ${score})</p>
-                    <p>${game.i18n.localize('TWILIGHT_SWORD.Roll.Result')}: ${die} — <strong>${outcome}</strong></p>`;
+                    <p>${game.i18n.localize('TWILIGHT_SWORD.Roll.Result')}: ${die} — <strong>${outcome}</strong></p>${button}`;
 
     return roll.toMessage({
       speaker: ChatMessage.getSpeaker({ actor: this.document }),

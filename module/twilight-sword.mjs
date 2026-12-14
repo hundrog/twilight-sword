@@ -100,7 +100,41 @@ Handlebars.registerHelper('toLowerCase', function (str) {
 Hooks.once('ready', function () {
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
   Hooks.on('hotbarDrop', (bar, data, slot) => createItemMacro(data, slot));
+
+  // Damage buttons are rendered inside chat messages, so handle them globally.
+  document.addEventListener('click', rollWeaponDamageFromChat);
 });
+
+/* -------------------------------------------- */
+/*  Chat Damage Button                          */
+/* -------------------------------------------- */
+
+/**
+ * Roll a weapon's damage when its attack succeeds in chat.
+ * @param {ClickEvent} event  The originating click event.
+ */
+async function rollWeaponDamageFromChat(event) {
+  const button = event.target.closest?.('.ts-damage-btn');
+  if (!button) return;
+  event.preventDefault();
+
+  const item = await fromUuid(button.dataset.itemUuid);
+  const actor = item?.actor;
+  if (!item || !actor) {
+    ui.notifications.warn('TWILIGHT_SWORD.Roll.DamageItemMissing');
+    return;
+  }
+  if (!game.user.isGM && !actor.isOwner) {
+    ui.notifications.warn('TWILIGHT_SWORD.Roll.NotOwner');
+    return;
+  }
+
+  const roll = await new Roll(button.dataset.formula, actor.getRollData()).evaluate();
+  return roll.toMessage({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    flavor: game.i18n.format('TWILIGHT_SWORD.Roll.DamageFlavor', { name: item.name }),
+  });
+}
 
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */

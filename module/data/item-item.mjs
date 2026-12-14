@@ -17,6 +17,16 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
     // Ability used to attack with a weapon.
     schema.attribute = new fields.StringField({ required: true, blank: true, initial: 'str' });
 
+    // Weapon attack data.
+    schema.weaponType = new fields.StringField({ required: true, blank: true, initial: 'melee' });
+    schema.range = new fields.StringField({ required: true, blank: true, initial: 'close' });
+    schema.damage = new fields.SchemaField({
+      diceNum: new fields.NumberField({ ...requiredInteger, initial: 1, min: 0 }),
+      diceSize: new fields.StringField({ required: true, blank: false, initial: 'd6' }),
+    });
+    schema.slots = new fields.NumberField({ ...requiredInteger, initial: 1, min: 0 });
+    schema.zin = new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 });
+
     // Break down roll formula into three independent fields
     // schema.roll = new fields.SchemaField({
     //   diceNum: new fields.NumberField({ ...requiredInteger, initial: 1, min: 1 }),
@@ -30,10 +40,10 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
   }
 
   prepareDerivedData() {
-    // Build the formula dynamically using string interpolation when roll data exists.
-    const roll = this.roll;
-    if (roll?.diceNum && roll?.diceSize) {
-      this.formula = `${roll.diceNum}${roll.diceSize}${roll.diceBonus ?? ''}`;
+    // Build the damage formula from the configured dice.
+    const { diceNum, diceSize } = this.damage ?? {};
+    if (diceNum && diceSize) {
+      this.formula = `${diceNum}${diceSize}`;
     }
   }
 }

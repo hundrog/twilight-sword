@@ -59,19 +59,58 @@
 
     {{! Attributes Tab }}
     <div class='tab {{tabs.attributes.cssClass}}' data-group='primary' data-tab='attributes'>
-      <div class='resource'>
-        <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.AttackAttribute"}}</label>
-        <select name='system.attribute'>
-          {{#each @root.config.abilities as |label key|}}
-          <option value='{{key}}' {{#if (eq key @root.system.attribute)}}selected{{/if}}>{{localize label}}</option>
-          {{/each}}
-        </select>
-      </div>
-      <div class='resource'>
-        <label class='resource-label'>
-          <input type='checkbox' name='system.equipped' {{checked system.equipped}} />
-          {{localize "TWILIGHT_SWORD.Label.Equipped"}}
-        </label>
+      <div class='grid grid-2col'>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Type"}}</label>
+          <select name='system.weaponType'>
+            <option value='melee' {{#if (eq system.weaponType 'melee')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.WeaponType.Melee"}}</option>
+            <option value='ranged' {{#if (eq system.weaponType 'ranged')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.WeaponType.Ranged"}}</option>
+            <option value='shield' {{#if (eq system.weaponType 'shield')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.WeaponType.Shield"}}</option>
+          </select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Range"}}</label>
+          <select name='system.range'>
+            <option value='close' {{#if (eq system.range 'close')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.Range.Close"}}</option>
+            <option value='near' {{#if (eq system.range 'near')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.Range.Near"}}</option>
+            <option value='far' {{#if (eq system.range 'far')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.Range.Far"}}</option>
+          </select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.AttackAttribute"}}</label>
+          <select name='system.attribute'>
+            {{#each @root.config.abilities as |label key|}}
+            <option value='{{key}}' {{#if (eq key @root.system.attribute)}}selected{{/if}}>{{localize label}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Damage"}}</label>
+          <div class='ts-damage-row'>
+            <input type='number' name='system.damage.diceNum' value='{{system.damage.diceNum}}' data-dtype='Number' min='0' title='{{localize "TWILIGHT_SWORD.Label.DiceCount"}}' />
+            <select name='system.damage.diceSize' title='{{localize "TWILIGHT_SWORD.Label.DieType"}}'>
+              <option value='d4' {{#if (eq system.damage.diceSize 'd4')}}selected{{/if}}>d4</option>
+              <option value='d6' {{#if (eq system.damage.diceSize 'd6')}}selected{{/if}}>d6</option>
+              <option value='d8' {{#if (eq system.damage.diceSize 'd8')}}selected{{/if}}>d8</option>
+              <option value='d10' {{#if (eq system.damage.diceSize 'd10')}}selected{{/if}}>d10</option>
+              <option value='d12' {{#if (eq system.damage.diceSize 'd12')}}selected{{/if}}>d12</option>
+            </select>
+          </div>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Slots"}}</label>
+          <input type='number' name='system.slots' value='{{system.slots}}' data-dtype='Number' min='0' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Zin"}}</label>
+          <input type='number' name='system.zin' value='{{system.zin}}' data-dtype='Number' min='0' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>
+            <input type='checkbox' name='system.equipped' {{checked system.equipped}} />
+            {{localize "TWILIGHT_SWORD.Label.Equipped"}}
+          </label>
+        </div>
       </div>
     </div>
   </section>

@@ -1,14 +1,38 @@
 {
   "TWILIGHT_SWORD": {
     "Ability": {
-      "Str": { "long": "Strength", "abbr": "STR" },
-      "Agl": { "long": "Agility", "abbr": "AGL" },
-      "Vit": { "long": "Vitality", "abbr": "VIT" },
-      "Per": { "long": "Perception", "abbr": "PER" },
-      "Wil": { "long": "Will", "abbr": "WIL" },
-      "Kno": { "long": "Knowledge", "abbr": "KNO" },
-      "Cha": { "long": "Charisma", "abbr": "CHA" },
-      "Ste": { "long": "Stealth", "abbr": "STE" }
+      "Str": {
+        "long": "Strength",
+        "abbr": "STR"
+      },
+      "Agl": {
+        "long": "Agility",
+        "abbr": "AGL"
+      },
+      "Vit": {
+        "long": "Vitality",
+        "abbr": "VIT"
+      },
+      "Per": {
+        "long": "Perception",
+        "abbr": "PER"
+      },
+      "Wil": {
+        "long": "Will",
+        "abbr": "WIL"
+      },
+      "Kno": {
+        "long": "Knowledge",
+        "abbr": "KNO"
+      },
+      "Cha": {
+        "long": "Charisma",
+        "abbr": "CHA"
+      },
+      "Ste": {
+        "long": "Stealth",
+        "abbr": "STE"
+      }
     },
     "SheetLabels": {
       "Actor": "Twilight Sword Actor Sheet",
@@ -55,7 +79,12 @@
       "Lineage": "Way - Lineage",
       "CRXP": "CR / XP",
       "Equipped": "Equipped",
-      "AttackAttribute": "Attack Attribute"
+      "AttackAttribute": "Attack Attribute",
+      "Range": "Range",
+      "Damage": "Damage",
+      "Slots": "Slots",
+      "DiceCount": "Number of dice",
+      "DieType": "Die type"
     },
     "Hint": {
       "RollAttribute": "Click the die to roll",
@@ -108,17 +137,29 @@
       "Passive": "Passive Effects",
       "Inactive": "Inactive Effects"
     },
-    
     "Roll": {
       "Target": "Target",
       "Result": "Roll",
       "Success": "Success",
       "Failure": "Failure",
       "CriticalSuccess": "Critical success",
-      "CriticalFailure": "Critical failure"
+      "CriticalFailure": "Critical failure",
+      "RollDamage": "Roll Damage ({damage})",
+      "DamageFlavor": "Damage — {name}",
+      "DamageItemMissing": "The weapon that made this attack no longer exists.",
+      "NotOwner": "You do not have permission to roll damage for this actor."
+    },
+    "WeaponType": {
+      "Melee": "Melee (M)",
+      "Ranged": "Ranged (R)",
+      "Shield": "Shield (S)"
+    },
+    "Range": {
+      "Close": "Close",
+      "Near": "Near",
+      "Far": "Far"
     }
   },
-  
   "TYPES": {
     "Actor": {
       "champion": "Champion",

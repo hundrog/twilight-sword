@@ -516,3 +516,34 @@
   background: #005055;
   color: #fff;
 }
+
+/* Weapon damage row in item sheet */
+.ts-damage-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ts-damage-row input {
+  flex: 1;
+  min-width: 0;
+}
+.ts-damage-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Chat damage button (successful weapon attack) */
+.ts-damage-action {
+  margin-top: 6px;
+}
+.ts-damage-btn {
+  border: 1px solid #cac6bc;
+  background: #005055;
+  color: #fff;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.ts-damage-btn:hover {
+  background: #1d1c15;
+}

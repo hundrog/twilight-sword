@@ -133,7 +133,7 @@
                     <h3 class="ts-gear-name">{{item.name}}</h3>
                     <p class="ts-gear-meta">
                       {{item.type}}
-                      {{#if (eq item.type "weapon")}}· {{localize (lookup @root.config.abilities item.system.attribute)}}{{/if}}
+                      {{#if (eq item.type "weapon")}}· {{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}{{/if}}
                     </p>
                   </div>
                   {{#if (eq item.type "weapon")}}
@@ -202,7 +202,7 @@
                       <span>{{item.name}}</span>
                     </td>
                     <td>{{item.type}}</td>
-                    <td>{{localize (lookup @root.config.abilities item.system.attribute)}}</td>
+                    <td>{{localize (lookup @root.config.abilities item.system.attribute)}} · {{item.damageLabel}}</td>
                     <td><input type="checkbox" {{checked item.system.equipped}} data-action="toggleEquip" title="{{localize "TWILIGHT_SWORD.Action.Equip"}}" /></td>
                     <td class="ts-col-controls">
                       <button type="button" class="ts-icon-btn" data-action="viewDoc" title="{{localize "TWILIGHT_SWORD.Action.Edit"}}"><i class="fas fa-edit"></i></button>
