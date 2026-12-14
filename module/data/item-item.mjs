@@ -12,6 +12,7 @@ export default class TwilightSwordItem extends TwilightSwordItemBase {
 
     // Armor value provided by this item (used by armor type).
     schema.armor = new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 });
+    schema.armorType = new fields.StringField({ required: true, blank: true, initial: 'clothing' });
     schema.equipped = new fields.BooleanField({ initial: false });
 
     // Ability used to attack with a weapon.

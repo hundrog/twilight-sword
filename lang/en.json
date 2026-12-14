@@ -158,6 +158,12 @@
       "Close": "Close",
       "Near": "Near",
       "Far": "Far"
+    },
+    "ArmorType": {
+      "Clothing": "CLOTHING",
+      "Light": "LIGHT",
+      "Medium": "MEDIUM",
+      "Heavy": "HEAVY"
     }
   },
   "TYPES": {

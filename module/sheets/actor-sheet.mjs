@@ -126,6 +126,8 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
         weapons.push(item);
         if (i.system.equipped) gear.push(item);
       } else if (i.type === 'armor') {
+        const armorType = i.system.armorType || 'clothing';
+        item.armorTypeLabel = game.i18n.localize(`TWILIGHT_SWORD.ArmorType.${armorType.capitalize()}`);
         armor.push(item);
         if (i.system.equipped) gear.push(item);
       } else if (i.type === 'consumable') {
@@ -207,11 +209,20 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
    */
   static async _deleteDoc(event, target) {
     const doc = this._getEmbeddedDocument(target);
-    await doc?.delete();
+    if (!doc) return;
+
+    // Keep the actor's AC in sync if an equipped armor is removed.
+    if (doc.type === 'armor' && doc.system.equipped) {
+      const currentAc = Number(this.document.system.attributes.ac.value ?? 0);
+      const armorValue = Number(doc.system.armor ?? 0);
+      await this.document.update({ 'system.attributes.ac.value': Math.max(0, currentAc - armorValue) });
+    }
+    await doc.delete();
   }
 
   /**
-   * Toggle equip state for an armor item. Equipping an armor sets the actor's AC.
+   * Toggle equip state for an armor item. The actor's AC gains the armor value
+   * of the equipped armor (other equipped armors are unequipped first).
    * @param {PointerEvent} event
    * @param {HTMLElement} target
    */
@@ -224,16 +235,24 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
     const willEquip = !doc.system.equipped;
 
     if (isArmor) {
+      const armors = actor.items.filter((i) => i.type === 'armor');
+      const previousContribution = armors.reduce((total, i) => (
+        total + (i.system.equipped ? Number(i.system.armor ?? 0) : 0)
+      ), 0);
+      const newContribution = willEquip ? Number(doc.system.armor ?? 0) : 0;
+
       const updates = [];
-      for (const item of actor.items) {
-        if (item.type !== 'armor') continue;
+      for (const item of armors) {
         if (item.id === doc.id) updates.push({ _id: item.id, 'system.equipped': willEquip });
         else if (item.system.equipped) updates.push({ _id: item.id, 'system.equipped': false });
       }
       if (updates.length) await actor.updateEmbeddedDocuments('Item', updates);
 
-      const armorValue = willEquip ? Number(doc.system.armor ?? 0) : 0;
-      await actor.update({ 'system.attributes.ac.value': armorValue });
+      const delta = newContribution - previousContribution;
+      if (delta !== 0) {
+        const currentAc = Number(actor.system.attributes.ac.value ?? 0);
+        await actor.update({ 'system.attributes.ac.value': Math.max(0, currentAc + delta) });
+      }
       return;
     }
 

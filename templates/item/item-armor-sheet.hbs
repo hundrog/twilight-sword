@@ -59,15 +59,34 @@
 
     {{! Attributes Tab }}
     <div class='tab {{tabs.attributes.cssClass}}' data-group='primary' data-tab='attributes'>
-      <div class='resource'>
-        <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Armor"}}</label>
-        <input type='number' name='system.armor' value='{{system.armor}}' data-dtype='Number' min='0' />
-      </div>
-      <div class='resource'>
-        <label class='resource-label'>
-          <input type='checkbox' name='system.equipped' {{checked system.equipped}} />
-          {{localize "TWILIGHT_SWORD.Label.Equipped"}}
-        </label>
+      <div class='grid grid-2col'>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Armor"}}</label>
+          <input type='number' name='system.armor' value='{{system.armor}}' data-dtype='Number' min='0' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Type"}}</label>
+          <select name='system.armorType'>
+            <option value='clothing' {{#if (eq system.armorType 'clothing')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.ArmorType.Clothing"}}</option>
+            <option value='light' {{#if (eq system.armorType 'light')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.ArmorType.Light"}}</option>
+            <option value='medium' {{#if (eq system.armorType 'medium')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.ArmorType.Medium"}}</option>
+            <option value='heavy' {{#if (eq system.armorType 'heavy')}}selected{{/if}}>{{localize "TWILIGHT_SWORD.ArmorType.Heavy"}}</option>
+          </select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Slots"}}</label>
+          <input type='number' name='system.slots' value='{{system.slots}}' data-dtype='Number' min='0' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>{{localize "TWILIGHT_SWORD.Label.Zin"}}</label>
+          <input type='number' name='system.zin' value='{{system.zin}}' data-dtype='Number' min='0' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>
+            <input type='checkbox' name='system.equipped' {{checked system.equipped}} />
+            {{localize "TWILIGHT_SWORD.Label.Equipped"}}
+          </label>
+        </div>
       </div>
     </div>
   </section>
