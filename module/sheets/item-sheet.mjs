@@ -35,6 +35,15 @@ export class TwilightSwordItemSheet extends api.HandlebarsApplicationMixin(sheet
   static PARTS = {
     form: {
       template: 'systems/twilight-sword/templates/item/item-sheet.hbs',
+      templates: [
+        'systems/twilight-sword/templates/item/item-generic-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-item-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-weapon-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-armor-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-consumable-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-spell-sheet.hbs',
+        'systems/twilight-sword/templates/item/item-feature-sheet.hbs',
+      ],
       scrollable: [''],
     },
   };
@@ -50,12 +59,6 @@ export class TwilightSwordItemSheet extends api.HandlebarsApplicationMixin(sheet
       initial: 'description',
     },
   };
-
-  _configureRenderOptions(options) {
-    super._configureRenderOptions(options);
-    // options.parts is the list of part IDs to render.
-    this.constructor.PARTS.form.template = `systems/twilight-sword/templates/item/item-${this.document.type}-sheet.hbs`;
-  }
 
   /** @override */
   async _prepareContext(options) {

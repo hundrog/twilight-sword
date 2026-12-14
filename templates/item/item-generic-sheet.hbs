@@ -1,0 +1,47 @@
+{{! This template is a fallback for when items don't have more specific templates. }}
+{{! Generally, you'll want to make more specific templates when possible. }}
+<div class="ts-item-sheet">
+  <header class='sheet-header'>
+    <img
+      class='profile-img'
+      src='{{item.img}}'
+      data-action="editImage" data-action="editImage" data-edit="img"
+      title='{{item.name}}'
+    />
+    <div class='header-fields'>
+      <h1 class='charname'><input
+          name='name'
+          type='text'
+          value='{{item.name}}'
+          placeholder='Name'
+        /></h1>
+    </div>
+  </header>
+
+  {{! Sheet Tab Navigation }}
+  <nav class='sheet-tabs tabs' data-group='primary'>
+    <a class='item {{tabs.description.cssClass}}' data-action='tab' data-group='primary' data-tab='description'>Description</a>
+    <a class='item {{tabs.attributes.cssClass}}' data-action='tab' data-group='primary' data-tab='attributes'>Attributes</a>
+  </nav>
+
+  {{! Sheet Body }}
+  <section class='sheet-body'>
+
+    {{! Description Tab }}
+    <div class='tab {{tabs.description.cssClass}}' data-group='primary' data-tab='description'>
+      {{! Editors must receive enriched text data from getData to properly handle rolls }}
+      {{#if editable}}
+        <prose-mirror name="system.description" data-document-uuid="{{item.uuid}}" value="{{system.description}}" collaborate="true" toggled="true">
+          {{{enrichedDescription}}}
+        </prose-mirror>
+      {{else}}
+        {{{enrichedDescription}}}
+      {{/if}}
+    </div>
+
+    {{! Attributes Tab }}
+    <div class='tab {{tabs.attributes.cssClass}}' data-group='primary' data-tab='attributes'>
+      {{! As you add new fields, add them in here! }}
+    </div>
+  </section>
+</div>

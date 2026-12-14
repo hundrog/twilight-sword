@@ -36,7 +36,12 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
   /** @override */
   static PARTS = {
     form: {
-      template: 'systems/twilight-sword/templates/actor/actor-champion-sheet.hbs',
+      template: 'systems/twilight-sword/templates/actor/actor-sheet.hbs',
+      templates: [
+        'systems/twilight-sword/templates/actor/actor-champion-sheet.hbs',
+        'systems/twilight-sword/templates/actor/actor-npc-sheet.hbs',
+        'systems/twilight-sword/templates/actor/actor-monster-sheet.hbs',
+      ],
       scrollable: [''],
     },
   };
@@ -45,13 +50,6 @@ export class TwilightSwordActorSheet extends api.HandlebarsApplicationMixin(shee
   tabGroups = {
     primary: 'attributes',
   };
-
-  /** @override */
-  _configureRenderOptions(options) {
-    super._configureRenderOptions(options);
-    // Use type-specific template (options.parts is the list of part IDs to render).
-    this.constructor.PARTS.form.template = `systems/twilight-sword/templates/actor/actor-${this.document.type}-sheet.hbs`;
-  }
 
   /* -------------------------------------------- */
 

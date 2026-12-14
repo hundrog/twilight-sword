@@ -1,0 +1,11 @@
+{{! Sheet router: pick the type-specific partial without mutating the static
+    PARTS configuration (which is shared by every sheet instance). }}
+{{#if (eq actor.type "champion")}}
+  {{> "systems/twilight-sword/templates/actor/actor-champion-sheet.hbs"}}
+{{else if (eq actor.type "npc")}}
+  {{> "systems/twilight-sword/templates/actor/actor-npc-sheet.hbs"}}
+{{else if (eq actor.type "monster")}}
+  {{> "systems/twilight-sword/templates/actor/actor-monster-sheet.hbs"}}
+{{else}}
+  {{> "systems/twilight-sword/templates/actor/actor-champion-sheet.hbs"}}
+{{/if}}
